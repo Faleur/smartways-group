@@ -1,3 +1,4 @@
+import { brand } from '../components/Brand';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { CAPABILITIES } from '../data/siteContent';
@@ -47,10 +48,10 @@ export function CapabilitiesPage() {
                 <span className="tag-pill" style={{ alignSelf: 'flex-start' }}>
                   {unit.role}
                 </span>
-                <h2 style={{ fontSize: 32, fontWeight: 700, marginBottom: 6 }}>{unit.name}</h2>
+                <h2 className="notranslate" translate="no" style={{ fontSize: 32, fontWeight: 700, marginBottom: 6 }}>{unit.name}</h2>
                 <p style={{ fontSize: 16, fontWeight: 600, color: 'var(--brand-red)', marginBottom: 14 }}>{unit.tagline}</p>
                 <p style={{ fontSize: 15.5, color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: 900 }}>
-                  {unit.fullDescription}
+                  {brand(unit.fullDescription)}
                 </p>
                 <div style={{ marginTop: 18 }}>
                   <Link

@@ -1,3 +1,4 @@
+import { brand } from './Brand';
 import { Link } from 'react-router-dom';
 
 /* What sets SmartWays apart, drawn from the positioning already used across the site. */
@@ -51,8 +52,8 @@ export function WhySmartWays() {
         {POINTS.map((p) => (
           <li key={p.n} className="sw-why-item">
             <span className="sw-why-n">{p.n}</span>
-            <h3 className="sw-why-item-title">{p.title}</h3>
-            <p className="sw-why-item-text">{p.text}</p>
+            <h3 className="sw-why-item-title">{brand(p.title)}</h3>
+            <p className="sw-why-item-text">{brand(p.text)}</p>
           </li>
         ))}
       </ol>

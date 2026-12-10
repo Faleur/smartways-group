@@ -78,7 +78,7 @@ export function ContactPage() {
               {JHB && (
                 <div className="surface-card" style={{ borderLeft: '4px solid var(--bg-dark)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <MapPin size={20} color="#0f172a" />
+                    <MapPin size={20} color="#eb3f3a" />
                     <h3 style={{ fontSize: 20 }}>{JHB.name}</h3>
                   </div>
                   <p>{JHB.role}</p>

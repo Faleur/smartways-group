@@ -122,7 +122,7 @@ export function Footer() {
           <ul className="sw-footer-list">
             {BRANCHES.map((b) => (
               <li key={b.label}>
-                <Link to={b.to}>{b.label}</Link>
+                <Link to={b.to} className="notranslate" translate="no">{b.label}</Link>
               </li>
             ))}
           </ul>

@@ -1,3 +1,4 @@
+import { brand } from './Brand';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -56,7 +57,7 @@ export function NvTopic({ id, title, intro, links, cards, tone = 'light' }: Prop
     <section className={`nv-topic nv-topic--${tone}`} id={id} aria-labelledby={`${id}-title`}>
       <div className="nv-topic-head">
         <h2 className="nv-topic-title" id={`${id}-title`}>
-          {title}
+          {brand(title)}
         </h2>
         <div className="nv-topic-arrows">
           <button type="button" className="nv-arrow" onClick={() => page(-1)} disabled={atStart} aria-label="Previous">
@@ -70,7 +71,7 @@ export function NvTopic({ id, title, intro, links, cards, tone = 'light' }: Prop
 
       <div className="nv-topic-body">
         <div className="nv-topic-intro">
-          <div className="nv-topic-text">{intro}</div>
+          <div className="nv-topic-text">{typeof intro === 'string' ? brand(intro) : intro}</div>
           {links && links.length > 0 && (
             <ul className="nv-quick-list">
               {links.map((l) => (
@@ -89,9 +90,9 @@ export function NvTopic({ id, title, intro, links, cards, tone = 'light' }: Prop
                 <img src={c.image} alt="" loading="lazy" />
               </span>
               <span className="nv-card-body">
-                {c.kicker && <span className="nv-card-kicker">{c.kicker}</span>}
-                <span className="nv-card-title">{c.title}</span>
-                <span className="nv-card-text">{c.text}</span>
+                {c.kicker && <span className="nv-card-kicker">{brand(c.kicker)}</span>}
+                <span className="nv-card-title">{brand(c.title)}</span>
+                <span className="nv-card-text">{brand(c.text)}</span>
                 {c.linkLabel && <span className="nv-card-link">{c.linkLabel}</span>}
               </span>
             </Link>

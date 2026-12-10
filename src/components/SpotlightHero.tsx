@@ -1,6 +1,7 @@
+import { brand } from './Brand';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 type Slide = {
   tab: string;
@@ -43,7 +44,7 @@ const SLIDES: Slide[] = [
     images: ['/images/mining-hero.jpg', '/images/cat-pumps-valves.jpg', '/images/cat-ppe-lifting.jpg', '/images/hero-industrial.jpg'],
   },
   {
-    tab: 'Southern Africa Desk, Johannesburg',
+    tab: 'Johannesburg Desk',
     tabTitle: 'Global Sourcing. Local Execution.',
     eyebrow: 'Southern Africa Desk, Johannesburg',
     title: 'Global Sourcing. Local Execution.',
@@ -54,7 +55,7 @@ const SLIDES: Slide[] = [
     images: ['/images/logistics-execution.jpg', '/images/hero-industrial.jpg', '/images/cat-electrical-energy.jpg', '/images/cat-pumps-valves.jpg'],
   },
   {
-    tab: 'Source. Supply. Deliver. Execute. Support.',
+    tab: 'Execution Model',
     tabTitle: 'One Accountable Execution Model',
     eyebrow: 'Source. Supply. Deliver. Execute. Support.',
     title: 'One Accountable Execution Model',
@@ -87,90 +88,132 @@ const SLIDES: Slide[] = [
   },
 ];
 
-const DURATION = 8000;
+const DURATION = 7000;
 
 export function SpotlightHero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [touchX, setTouchX] = useState<number | null>(null);
+  const total = SLIDES.length;
+  const go = (i: number) => setIndex(((i % total) + total) % total);
 
   useEffect(() => {
-    if (paused) return;
-    const t = window.setTimeout(() => setIndex((i) => (i + 1) % SLIDES.length), DURATION);
+    if (paused || hover) return;
+    const t = window.setTimeout(() => setIndex((i) => (i + 1) % total), DURATION);
     return () => window.clearTimeout(t);
-  }, [index, paused]);
+  }, [index, paused, hover, total]);
 
-  const slide = SLIDES[index];
+  const running = !paused && !hover;
+  const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
     <section
-      className={`nv-hero nv-hero--${slide.layout}`}
+      className="sw-hero"
       aria-roledescription="carousel"
       aria-label="Featured"
       id="main-content"
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+        setTouchX(null);
+      }}
     >
-      <div className="nv-hero-stage" key={index}>
-        <div className="nv-hero-copy">
-          <p className="nv-hero-eyebrow">{slide.eyebrow}</p>
-          <h1 className="nv-hero-title">{slide.title}</h1>
-          {slide.tagline && <p className="nv-hero-tagline">{slide.tagline}</p>}
-          <p className="nv-hero-text">{slide.text}</p>
-          <div className="nv-hero-actions">
-            <Link to={slide.cta.to} className="nv-btn">
-              {slide.cta.label}
-            </Link>
-            {slide.cta2 && (
-              <Link to={slide.cta2.to} className="nv-btn nv-btn--ghost">
-                {slide.cta2.label}
-              </Link>
-            )}
-          </div>
+      <div className="sw-hero-inner">
+        <div className="sw-hero-copies" aria-live="polite">
+          {SLIDES.map((sl, i) => (
+            <div
+              key={sl.tab}
+              className={`sw-hero-copy ${i === index ? 'is-active' : ''}`}
+              aria-hidden={i !== index}
+              inert={i !== index ? true : undefined}
+            >
+              <p className="sw-hero-eyebrow">{brand(sl.eyebrow)}</p>
+              {i === index ? (
+                <h1 className="sw-hero-title">{brand(sl.title)}</h1>
+              ) : (
+                <p className="sw-hero-title">{brand(sl.title)}</p>
+              )}
+              {sl.tagline && <p className="sw-hero-tagline">{sl.tagline}</p>}
+              <p className="sw-hero-text">{brand(sl.text)}</p>
+              <div className="sw-hero-actions">
+                <Link to={sl.cta.to} className="nv-btn">
+                  {sl.cta.label}
+                </Link>
+                {sl.cta2 && (
+                  <Link to={sl.cta2.to} className="nv-btn nv-btn--ghost">
+                    {sl.cta2.label}
+                  </Link>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
-        {slide.layout === 'center' ? (
-          <div className="nv-hero-banner">
-            <img src={slide.images[0]} alt="" />
-          </div>
-        ) : (
-          <div className="nv-hero-mosaic" aria-hidden="true">
-            {slide.images.slice(0, 4).map((src) => (
-              <img key={src} src={src} alt="" />
-            ))}
-          </div>
-        )}
+
+        <div className="sw-hero-visual" aria-hidden="true">
+          {SLIDES.map((s, i) => (
+            <img
+              key={s.tab}
+              src={s.images[0]}
+              alt=""
+              className={i === index ? 'is-active' : ''}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          ))}
+          <span className="sw-hero-badge">
+            <strong>{pad(index + 1)}</strong> / {pad(total)}
+          </span>
+        </div>
       </div>
 
-      <div className="nv-tabs" role="tablist" aria-label="Slides">
-        {SLIDES.map((s, i) => (
-          <button
-            key={s.tab}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            className={`nv-tab ${i === index ? 'is-active' : ''}`}
-            onClick={() => setIndex(i)}
-          >
-            <span className="nv-tab-bar">
-              <span
-                className="nv-tab-fill"
-                style={
-                  i === index
-                    ? { animationDuration: `${DURATION}ms`, animationPlayState: paused ? 'paused' : 'running' }
-                    : undefined
-                }
-              />
-            </span>
-            <span className="nv-tab-label">{s.tab}</span>
-            <span className="nv-tab-title">{s.tabTitle}</span>
+      <div className="sw-hero-nav">
+        <div className="sw-hero-steps" role="tablist" aria-label="Slides">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.tab}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              aria-label={s.tab}
+              className={`sw-hero-step ${i === index ? 'is-active' : ''} ${i < index ? 'is-done' : ''}`}
+              onClick={() => go(i)}
+            >
+              <span className="sw-hero-step-num">{pad(i + 1)}</span>
+              <span className="sw-hero-step-label">{brand(s.tab)}</span>
+              <span className="sw-hero-step-bar">
+                <span
+                  className="sw-hero-step-fill"
+                  style={
+                    i === index
+                      ? { animationDuration: `${DURATION}ms`, animationPlayState: running ? 'running' : 'paused' }
+                      : undefined
+                  }
+                />
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="sw-hero-arrows">
+          <button type="button" className="sw-hero-arrow" onClick={() => go(index - 1)} aria-label="Previous slide">
+            <ChevronLeft size={18} strokeWidth={2.5} />
           </button>
-        ))}
+          <button
+            type="button"
+            className="sw-hero-arrow sw-hero-arrow--ghost"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'}
+          >
+            {paused ? <Play size={16} /> : <Pause size={16} />}
+          </button>
+          <button type="button" className="sw-hero-arrow" onClick={() => go(index + 1)} aria-label="Next slide">
+            <ChevronRight size={18} strokeWidth={2.5} />
+          </button>
+        </div>
       </div>
-      <button
-        type="button"
-        className="nv-pause"
-        onClick={() => setPaused((p) => !p)}
-        aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'}
-      >
-        {paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-      </button>
     </section>
   );
 }

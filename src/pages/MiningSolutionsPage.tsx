@@ -13,7 +13,7 @@ export function MiningSolutionsPage() {
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
           <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
-            SmartWays Mining Solutions
+            <span className="notranslate" translate="no">SmartWays Mining Solutions</span>
           </div>
           <h1>Integrated Supply, MRO &amp; Site Support for Mining Operations</h1>
           <p style={{ color: '#f8fafc', fontWeight: 600, marginBottom: 10 }}>

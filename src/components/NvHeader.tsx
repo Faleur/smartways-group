@@ -1,3 +1,4 @@
+import { brand } from './Brand';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react';
@@ -193,10 +194,10 @@ export function NvHeader() {
                       <Link to={l.to} onClick={() => setOpenMenu(null)} className={l.image ? 'has-media' : undefined}>
                         {l.image && <img className="nv-mega-media" src={l.image} alt="" loading="lazy" />}
                         <span className="nv-mega-label">
-                          {l.label}
+                          {brand(l.label)}
                           <ChevronRight size={14} strokeWidth={3} aria-hidden="true" />
                         </span>
-                        {l.desc && <span className="nv-mega-desc">{l.desc}</span>}
+                        {l.desc && <span className="nv-mega-desc">{brand(l.desc)}</span>}
                       </Link>
                     </li>
                   ))}
@@ -233,7 +234,7 @@ export function NvHeader() {
                   )}
                   {m.links.map((l) => (
                     <li key={l.label}>
-                      <Link to={l.to}>{l.label}</Link>
+                      <Link to={l.to}>{brand(l.label)}</Link>
                     </li>
                   ))}
                 </ul>
