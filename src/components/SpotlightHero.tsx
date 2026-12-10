@@ -161,9 +161,6 @@ export function SpotlightHero() {
               loading={i === 0 ? 'eager' : 'lazy'}
             />
           ))}
-          <span className="sw-hero-badge">
-            <strong>{pad(index + 1)}</strong> / {pad(total)}
-          </span>
         </div>
       </div>
 

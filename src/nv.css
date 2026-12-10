@@ -958,3 +958,26 @@ font[style] { background: none !important; box-shadow: none !important; }
 /* Africa band: copy only (footprint list removed) */
 .sw-africa-inner { grid-template-columns: minmax(0, 1fr); }
 .sw-africa-copy { max-width: 900px; }
+
+/* ===== Carousels without arrows: drag / swipe / click the bar ===== */
+.nv-topic-track { cursor: grab; }
+.nv-topic-track.is-dragging { cursor: grabbing; scroll-behavior: auto; scroll-snap-type: none; user-select: none; }
+.nv-topic-track.is-dragging .nv-card { pointer-events: none; }
+.nv-topic-progress { cursor: pointer; height: 6px; border-radius: 3px; }
+.nv-topic-progress span { border-radius: 3px; }
+
+/* ===== Text alignment: justified body copy, centred section headers ===== */
+.nv-topic-text, .sw-hero-text, .sw-africa-text, .sw-footer-text, .nv-closing-text,
+.page-hero-content p, .section p, .capability-row p, .surface-card p {
+  text-align: justify; text-justify: inter-word; hyphens: manual;
+}
+.sw-why-head { text-align: center; margin-left: auto; margin-right: auto; }
+.sw-why-lead { text-align: center; margin-left: auto; margin-right: auto; }
+.sw-why-actions { justify-content: center; text-align: center; }
+.nv-closing-col { text-align: center; }
+.nv-closing-col .nv-closing-text { text-align: center; }
+.sw-africa-copy { margin: 0 auto; text-align: center; }
+.sw-africa-text { text-align: center; }
+@media (max-width: 767px) {
+  .nv-topic-text, .sw-hero-text, .page-hero-content p, .section p { text-align: left; hyphens: manual; }
+}
