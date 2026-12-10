@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { IMG } from '../data/images';
 import { ArrowRight, Globe2, Mail, MapPin, Phone } from 'lucide-react';
-import { CONTACT_DETAILS, CONTACT_ROUTES, OFFICES } from '../data/siteContent';
+import { CONTACT_ROUTES, OFFICES } from '../data/siteContent';
 import { ContactForm } from '../components/ContactForm';
 
 /* docx section 3 ("Contact points, locations and enquiry routes"), section 12 contact routing,
@@ -84,21 +84,6 @@ export function ContactPage() {
                   ))}
                 </div>
               ))}
-
-              <div className="surface-card" style={{ borderLeft: '4px solid var(--brand-red)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <Globe2 size={20} color="#eb3f3a" />
-                  <h3 style={{ fontSize: 20 }}>Website</h3>
-                </div>
-                <a
-                  href={`https://${CONTACT_DETAILS.website}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: 15, fontWeight: 600, color: 'var(--brand-red)' }}
-                >
-                  {CONTACT_DETAILS.website}
-                </a>
-              </div>
 
               <div className="dark-card" style={{ color: '#ffffff' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
