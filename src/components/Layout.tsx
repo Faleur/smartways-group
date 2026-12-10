@@ -137,15 +137,6 @@ export function Footer() {
 
         <div className="sw-footer-col sw-footer-contact">
           <h2 className="sw-footer-head">Contact</h2>
-          <p className="sw-fc-lead">Let&rsquo;s start with one operational requirement.</p>
-          <p className="sw-footer-text">
-            Share your RFQ, technical requirement, project scope or recurring supply challenge.{' '}
-            <span className="notranslate" translate="no">SmartWays</span> will structure the qualification, sourcing
-            and delivery pathway.
-          </p>
-          <Link to="/request-a-quote" className="sw-fc-btn">
-            Send an RFQ
-          </Link>
           <ul className="sw-fc-list">
             <li>
               <Mail size={18} aria-hidden="true" />
