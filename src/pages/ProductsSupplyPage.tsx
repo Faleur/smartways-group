@@ -22,7 +22,7 @@ export function ProductsSupplyPage() {
         <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/cat-pumps-valves.jpg)' }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             Products &amp; Supply
           </div>
           <h1>Industrial Procurement &amp; Supply</h1>

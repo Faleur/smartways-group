@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react';
-import { INDUSTRIES, SUPPLY_CATEGORIES } from '../data/siteContent';
+import { CAPABILITIES, INDUSTRIES, SUPPLY_CATEGORIES } from '../data/siteContent';
 import { NvLang } from './NvLang';
 
 /* Content from "SmartWays Group, Website Positioning & Content Pack" (docx):
    section 3 "Primary navigation", section 3 "Brand architecture", section 4 "What We Supply" and "Industries We Serve". */
 
-type NavLink = { label: string; to: string; desc?: string };
+type NavLink = { label: string; to: string; desc?: string; image?: string };
 type MegaMenu = { id: string; label: string; links: NavLink[]; cta?: NavLink; layout: 'grid' | 'cards' | 'list' };
 
 const MEGA_MENUS: MegaMenu[] = [
@@ -34,12 +34,22 @@ const MEGA_MENUS: MegaMenu[] = [
     label: 'Capabilities',
     layout: 'grid',
     links: [
-      { label: 'SmartServe', to: '/capabilities#smartserve', desc: 'Industrial supply, MRO, PPE/HSE and site support' },
-      { label: 'SmartLogistics', to: '/capabilities#smartlogistics', desc: 'Procurement coordination, freight, consolidation, distribution and last mile' },
-      { label: 'SmartConstruct', to: '/capabilities#smartconstruct', desc: 'Fit-out, construction, technical works and maintenance' },
-      { label: 'SmartEnergy', to: '/capabilities#smartenergy', desc: 'Power, electrical and renewable-energy solutions' },
-      { label: 'DigitalWay', to: '/capabilities#digitalway', desc: 'Digital, field activation, data, reporting and workflow enablement' },
-      { label: 'SmartWays Mining Solutions', to: '/mining-solutions', desc: 'Integrated supply, MRO and site support for mining operations' },
+      ...[
+        ['SmartServe', 'Industrial supply, MRO, PPE/HSE and site support'],
+        ['SmartLogistics', 'Procurement coordination, freight, consolidation, distribution and last mile'],
+        ['SmartConstruct', 'Fit-out, construction, technical works and maintenance'],
+        ['SmartEnergy', 'Power, electrical and renewable-energy solutions'],
+        ['DigitalWay', 'Digital, field activation, data, reporting and workflow enablement'],
+      ].map(([name, desc]) => {
+        const c = CAPABILITIES.find((u) => u.name === name)!;
+        return { label: name, to: `/capabilities#${c.id}`, desc, image: c.image };
+      }),
+      {
+        label: 'SmartWays Mining Solutions',
+        to: '/mining-solutions',
+        desc: 'Integrated supply, MRO and site support for mining operations',
+        image: '/images/mining-hero.jpg',
+      },
     ],
     cta: { label: 'Capabilities', to: '/capabilities' },
   },
@@ -180,7 +190,8 @@ export function NvHeader() {
                 <ul className="nv-mega-links">
                   {active.links.map((l) => (
                     <li key={l.label}>
-                      <Link to={l.to} onClick={() => setOpenMenu(null)}>
+                      <Link to={l.to} onClick={() => setOpenMenu(null)} className={l.image ? 'has-media' : undefined}>
+                        {l.image && <img className="nv-mega-media" src={l.image} alt="" loading="lazy" />}
                         <span className="nv-mega-label">
                           {l.label}
                           <ChevronRight size={14} strokeWidth={3} aria-hidden="true" />

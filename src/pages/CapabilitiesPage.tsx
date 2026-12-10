@@ -11,7 +11,7 @@ export function CapabilitiesPage() {
         <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/logistics-execution.jpg)' }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             Capabilities
           </div>
           <h1>One Group. Coordinated Delivery.</h1>
@@ -39,9 +39,11 @@ export function CapabilitiesPage() {
               <article
                 id={unit.id}
                 key={unit.id}
-                className="surface-card"
-                style={{ padding: 32, scrollMarginTop: 110, borderLeft: '4px solid var(--brand-red)' }}
+                className="surface-card capability-row"
+                style={{ scrollMarginTop: 110 }}
               >
+                <img className="capability-row-media" src={unit.image} alt="" loading="lazy" />
+                <div className="capability-row-body">
                 <span className="tag-pill" style={{ alignSelf: 'flex-start' }}>
                   {unit.role}
                 </span>
@@ -58,6 +60,7 @@ export function CapabilitiesPage() {
                     Request a Quote
                     <ArrowRight size={14} />
                   </Link>
+                </div>
                 </div>
               </article>
             ))}

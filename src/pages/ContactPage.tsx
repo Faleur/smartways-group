@@ -13,7 +13,7 @@ export function ContactPage() {
         <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/cat-electrical-energy.jpg)' }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             Contact
           </div>
           <h1>Contact points, locations and enquiry routes.</h1>

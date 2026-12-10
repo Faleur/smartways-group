@@ -36,6 +36,7 @@ export interface CapabilityUnit {
   fullDescription: string;
   deliverables: string[];
   governanceNote?: string;
+  image: string;
 }
 
 export interface MiningPlatform {
@@ -327,6 +328,7 @@ export const INDUSTRIES: IndustrySector[] = [
 export const CAPABILITIES: CapabilityUnit[] = [
   {
     id: 'smartserve',
+    image: '/images/cat-ppe-lifting.jpg',
     name: 'SmartServe',
     role: 'Capability',
     tagline: 'Industrial Supply, MRO, PPE/HSE & Site Support',
@@ -341,6 +343,7 @@ export const CAPABILITIES: CapabilityUnit[] = [
   },
   {
     id: 'smartlogistics',
+    image: '/images/logistics-execution.jpg',
     name: 'SmartLogistics',
     role: 'Capability',
     tagline: 'Procurement Coordination, Logistics & Distribution',
@@ -355,6 +358,7 @@ export const CAPABILITIES: CapabilityUnit[] = [
   },
   {
     id: 'smartconstruct',
+    image: '/images/hero-industrial.jpg',
     name: 'SmartConstruct',
     role: 'Capability',
     tagline: 'Fit-out, Technical Works, Construction & Maintenance',
@@ -370,6 +374,7 @@ export const CAPABILITIES: CapabilityUnit[] = [
   },
   {
     id: 'smartenergy',
+    image: '/images/cat-electrical-energy.jpg',
     name: 'SmartEnergy',
     role: 'Capability',
     tagline: 'Power, Electrical & Renewable Energy Solutions',
@@ -385,6 +390,7 @@ export const CAPABILITIES: CapabilityUnit[] = [
   },
   {
     id: 'digitalway',
+    image: '/images/digitalway.svg',
     name: 'DigitalWay',
     role: 'Capability',
     tagline: 'Digital, Field Activation & Operational Enablement',

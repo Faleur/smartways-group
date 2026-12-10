@@ -108,14 +108,6 @@ export function SpotlightHero() {
       aria-label="Featured"
       id="main-content"
     >
-      {slide.layout === 'center' && (
-        <div className="nv-hero-bg" aria-hidden="true">
-          <svg className="nv-hero-hex" viewBox="0 0 1440 640" preserveAspectRatio="none">
-            <polygon points="250,0 1190,0 1300,320 1190,640 250,640 140,320" />
-          </svg>
-        </div>
-      )}
-
       <div className="nv-hero-stage" key={index}>
         <div className="nv-hero-copy">
           <p className="nv-hero-eyebrow">{slide.eyebrow}</p>

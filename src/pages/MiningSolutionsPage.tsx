@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { MINING_ENTRY_SOLUTIONS, MINING_PLATFORMS } from '../data/siteContent';
+import { MINING_PLATFORMS } from '../data/siteContent';
 import { ExecutionModelSection } from '../components/ExecutionModelSection';
 import { ConversionBanner } from '../components/ConversionBanner';
 
@@ -12,7 +12,7 @@ export function MiningSolutionsPage() {
         <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/mining-hero.jpg)' }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             SmartWays Mining Solutions
           </div>
           <h1>Integrated Supply, MRO &amp; Site Support for Mining Operations</h1>
@@ -69,32 +69,6 @@ export function MiningSolutionsPage() {
                 </Link>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-surface">
-        <div className="container">
-          <h2 className="section-title">Three Recommended Entry Solutions</h2>
-          <div className="data-table-wrap" style={{ marginTop: 24 }}>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Entry solution</th>
-                  <th>First engagement</th>
-                  <th>Path to scale</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MINING_ENTRY_SOLUTIONS.map((entry) => (
-                  <tr key={entry.title}>
-                    <td>{entry.title}</td>
-                    <td data-label="First engagement">{entry.firstEngagement}</td>
-                    <td data-label="Path to scale">{entry.pathToScale}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </section>

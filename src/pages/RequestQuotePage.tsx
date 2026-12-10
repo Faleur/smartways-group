@@ -96,7 +96,7 @@ export function RequestQuotePage() {
         <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/hero-industrial.jpg)' }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             Request a Quote
           </div>
           <h1>Tell Us What Your Operation Needs</h1>

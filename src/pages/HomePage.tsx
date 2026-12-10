@@ -9,6 +9,7 @@ import {
 } from '../data/siteContent';
 import { SpotlightHero } from '../components/SpotlightHero';
 import { NvTopic, type TopicCard } from '../components/NvTopic';
+import { WhySmartWays } from '../components/WhySmartWays';
 
 /* Every visible string on this page comes from
    "SmartWays Group, Website Positioning & Content Pack" (docx). */
@@ -76,9 +77,9 @@ const INDUSTRY_CARDS: TopicCard[] = INDUSTRIES.map((s, i) => ({
   to: s.ctaPath,
 }));
 
-const CAPABILITY_CARDS: TopicCard[] = CAPABILITIES.map((u, i) => ({
+const CAPABILITY_CARDS: TopicCard[] = CAPABILITIES.map((u) => ({
   key: u.id,
-  image: img(i + 3),
+  image: u.image,
   kicker: u.tagline,
   title: u.name,
   text: u.homeSummary,
@@ -97,6 +98,8 @@ export function HomePage() {
   return (
     <>
       <SpotlightHero />
+
+      <WhySmartWays />
 
       <div className="nv-topics">
         <NvTopic

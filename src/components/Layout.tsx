@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { NvHeader } from './NvHeader';
 import { OFFICES } from '../data/siteContent';
 import { NvModal } from './NvModal';
+import { AfricaBand } from './AfricaBand';
 
 export function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
@@ -103,6 +104,7 @@ function NewsletterForm() {
 export function Footer() {
   return (
     <footer className="sw-footer">
+      <AfricaBand />
       <div className="sw-footer-grid">
         <div className="sw-footer-col sw-footer-brand">
           <Link to="/" className="sw-footer-logo" aria-label="SmartWays Group, home">

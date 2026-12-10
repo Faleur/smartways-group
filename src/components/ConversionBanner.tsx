@@ -23,7 +23,7 @@ export function ConversionBanner({
         <div className="cta-band">
           <div style={{ maxWidth: 680 }}>
             {eyebrow && (
-              <div className="eyebrow" style={{ color: '#ff8a85' }}>
+              <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
                 {eyebrow}
               </div>
             )}

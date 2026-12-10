@@ -3,7 +3,7 @@
    fallback stack, we use Arial / Helvetica. */
 :root {
   --sw-red: #eb3f3a;
-  --sw-red-dark: #c92f2b;
+  --sw-red-dark: #eb3f3a;
   --nv-ink: #000;
   --nv-ink-2: #1a1a1a;
   --nv-grey: #636363;
@@ -146,15 +146,6 @@
   position: relative; overflow: hidden; background: #fff; font-family: var(--nv-font);
   padding: 0 var(--nv-gutter); min-height: 770px; display: flex; flex-direction: column;
 }
-.nv-hero-bg {
-  position: absolute; inset: 0 0 auto 0; height: 640px; pointer-events: none;
-  background:
-    repeating-linear-gradient(60deg, transparent 0 109px, #ececec 109px 110px),
-    repeating-linear-gradient(-60deg, transparent 0 109px, #ececec 109px 110px),
-    repeating-linear-gradient(90deg, transparent 0 126px, #ececec 126px 127px);
-}
-.nv-hero-hex { position: absolute; inset: 0; width: 100%; height: 100%; }
-.nv-hero-hex polygon { fill: #fff; stroke: var(--sw-red); stroke-width: 6; vector-effect: non-scaling-stroke; }
 
 .nv-hero-stage { position: relative; flex: 1; padding-top: 90px; animation: nv-fade .5s ease; }
 @keyframes nv-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -517,7 +508,7 @@ h1, h2, h3, h4 { font-family: var(--nv-font); letter-spacing: 0; line-height: 1.
 }
 .nv-btn svg, .btn svg, .nv-cta svg { display: none; }
 .nv-btn, .btn-primary, .nv-cta { background: var(--sw-red); color: #000; }
-.nv-btn:hover, .btn-primary:hover, .nv-cta:hover { background: #ff5a55; color: #000; }
+.nv-btn:hover, .btn-primary:hover, .nv-cta:hover { background: var(--sw-red); color: #fff; }
 .nv-btn:active, .btn:active, .nv-cta:active { scale: .99; }
 .nv-btn--ghost, .btn-secondary-dark, .btn-secondary-light {
   background: transparent; color: #000; border-color: #000;
@@ -534,7 +525,7 @@ h1, h2, h3, h4 { font-family: var(--nv-font); letter-spacing: 0; line-height: 1.
 
 /* Carousel arrows: brand square, dark chevron */
 .nv-arrow { color: #000; }
-.nv-arrow:hover:not(:disabled) { background: #ff5a55; }
+.nv-arrow:hover:not(:disabled) { background: var(--sw-red); }
 .nv-arrow:disabled { background: #e5e5e5; color: #999; }
 
 /* Text links with caret (cards, quick links) */
@@ -672,3 +663,90 @@ font[style] { background: none !important; box-shadow: none !important; }
   .nv-lang { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 40px; }
   .nv-lang-panel { left: 0; right: auto; }
 }
+
+/* =====================================================================
+   Brand pass: one red everywhere (the logo red #eb3f3a), white text on red,
+   links already red (no colour change on hover), larger logo, aligned card text.
+   ===================================================================== */
+:root { --nv-bar-h: 52px; }
+.nv-logo img { height: 34px; }
+@media (max-width: 767px) { :root { --nv-bar-h: 56px; } .nv-logo img { height: 32px; } }
+
+/* Solid red: white text; hover keeps the same red (lift instead of a second shade) */
+.nv-btn, .btn-primary, .nv-cta, .nv-cta--block,
+.nv-btn:hover, .btn-primary:hover, .nv-cta:hover { background: var(--sw-red); color: #fff; }
+.nv-btn:hover, .btn-primary:hover, .nv-cta:hover { box-shadow: 0 4px 12px rgba(235, 63, 58, .35); }
+.nv-arrow, .nv-arrow:hover:not(:disabled) { background: var(--sw-red); color: #fff; }
+
+/* Outline buttons: red border and red text from the start */
+.nv-btn--ghost, .btn-secondary-dark, .btn-secondary-light { background: transparent; color: var(--sw-red); border-color: var(--sw-red); }
+.nv-btn--ghost:hover, .btn-secondary-dark:hover, .btn-secondary-light:hover { background: var(--sw-red); color: #fff; border-color: var(--sw-red); box-shadow: none; }
+.section-dark .btn-secondary-dark, .dark-card .btn-secondary-dark { color: #fff; border-color: #fff; }
+
+/* Main titles in red */
+.nv-hero-title, .page-hero h1 { color: var(--sw-red); }
+
+/* Text links (card "Explore", quick links, menu links): red with arrow already visible */
+.card-action-link, .nv-card-link, .nv-quick-list a, .nv-mega-cta, .sw-africa-link,
+.card-action-link:hover, .nv-quick-list a:hover, .nv-card:hover .nv-card-link, .nv-mega-cta:hover { color: var(--sw-red); }
+.nv-card:hover .nv-card-title { color: #000; }
+.nv-mega-label svg, .nv-mega-cta svg { color: var(--sw-red); }
+
+/* Hero: no background shape */
+.nv-hero--center .nv-hero-stage { padding-top: 70px; }
+
+/* Alignment: same height for the small labels and titles so every column starts at the same line */
+.nv-tab-label { min-height: 49.5px; }
+.nv-card-kicker { min-height: 32px; }
+.nv-card-title { min-height: 50px; }
+@media (max-width: 767px) { .nv-card-kicker { min-height: 28px; } .nv-card-title { min-height: 40px; } }
+
+/* Mega menu entries with a picture (Capabilities) */
+.nv-mega-links a.has-media { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.nv-mega-media { grid-row: span 2; width: 96px; height: 64px; object-fit: cover; border-radius: 4px; }
+
+/* Capabilities page: picture beside each unit */
+.capability-row { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 0; padding: 0 !important; overflow: hidden; }
+.capability-row-media { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+.capability-row-body { padding: 32px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 767px) {
+  .capability-row { grid-template-columns: minmax(0, 1fr); }
+  .capability-row-media { min-height: 0; height: 200px; }
+  .capability-row-body { padding: 24px 20px; }
+}
+
+/* Why SmartWays */
+.sw-why { max-width: 1440px; margin: 0 auto; padding: 70px var(--nv-gutter) 40px; font-family: var(--nv-font); border-top: 1px solid #e5e5e5; }
+.sw-why-head { max-width: 860px; }
+.sw-why-eyebrow, .sw-africa-eyebrow { margin: 0 0 8px; font: 700 15px/18.75px var(--nv-font); color: var(--sw-red); }
+.sw-why-title { margin: 0; font: 700 36px/45px var(--nv-font); color: #000; }
+.sw-why-lead { margin: 16px 0 0; font: 400 18px/31.5px var(--nv-font); color: #1a1a1a; }
+.sw-why-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.sw-why-item { padding: 28px 24px; border-top: 4px solid var(--sw-red); background: #f7f7f7; border-radius: 0 0 4px 4px; }
+.sw-why-n { display: block; font: 700 14px/18px var(--nv-font); color: var(--sw-red); }
+.sw-why-item-title { margin: 12px 0 0; font: 700 20px/25px var(--nv-font) !important; color: #000; min-height: 50px; }
+.sw-why-item-text { margin: 12px 0 0; font: 400 16px/24px var(--nv-font); color: #1a1a1a; }
+.sw-why-actions { margin-top: 30px; }
+@media (max-width: 1023px) { .sw-why { padding: 50px 60px 30px; } .sw-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sw-why-title { font-size: 28px; line-height: 35px; } }
+@media (max-width: 767px) { .sw-why { padding: 40px 15px 20px; } .sw-why-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } .sw-why-title { font-size: 24px; line-height: 30px; } .sw-why-item-title { min-height: 0; } }
+
+/* SmartWays in Africa (top of the footer, every page) */
+.sw-africa { background: var(--sw-red); color: #fff; }
+.sw-africa-inner { max-width: 1440px; margin: 0 auto; padding: 56px var(--nv-gutter); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.sw-africa .sw-africa-eyebrow, .sw-africa-title, .sw-africa-text { color: #fff; }
+.sw-africa-title { margin: 0; font: 700 32px/40px var(--nv-font) !important; }
+.sw-africa-text { margin: 16px 0 0; font: 400 18px/30px var(--nv-font); }
+.sw-africa .sw-africa-link { display: inline-flex; align-items: center; margin-top: 22px; height: 40px; padding: 0 14px; border: 1px solid #fff; border-radius: 4px; color: #fff; font: 700 14px/14px var(--nv-font); text-decoration: none; }
+.sw-africa .sw-africa-link:hover { background: #fff; color: var(--sw-red); }
+.sw-africa-places { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.sw-africa-place { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 4px; }
+.sw-africa-place svg { flex: none; margin-top: 2px; }
+.sw-africa-place > span { display: flex; flex-direction: column; font: 400 15px/22px var(--nv-font); }
+.sw-africa-place strong { font: 700 17px/24px var(--nv-font); }
+@media (max-width: 1023px) { .sw-africa-inner { grid-template-columns: minmax(0, 1fr); padding: 48px 60px; gap: 32px; } }
+@media (max-width: 767px) { .sw-africa-inner { padding: 40px 15px; } .sw-africa-title { font-size: 24px !important; line-height: 30px !important; } .sw-africa-text { font-size: 16px; line-height: 26px; } }
+.capability-row-media[src$=".svg"], .nv-mega-media[src$=".svg"] { object-fit: contain; background: #1a1a1a; }
+.nv-mega-links a.has-media .nv-mega-label { justify-self: start; }
+.nv-card-title { margin-top: 16px; }
+.cta-band .btn-secondary-dark { color: var(--sw-red); border-color: var(--sw-red); }
+.cta-band .btn-secondary-dark:hover { color: #fff; }

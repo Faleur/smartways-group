@@ -38,7 +38,7 @@ export function SourcingMapSection() {
 
         <div className="step-detail-bar" style={{ marginTop: 28 }}>
           <div>
-            <div className="eyebrow" style={{ color: '#ff8a85' }}>
+            <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
               Execution principle
             </div>
             <p style={{ fontSize: 15, color: '#f1f5f9' }}>
