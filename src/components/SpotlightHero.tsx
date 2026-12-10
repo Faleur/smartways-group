@@ -1,4 +1,5 @@
 import { brand } from './Brand';
+import { IMG, altOf } from '../data/images';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -26,7 +27,7 @@ const SLIDES: Slide[] = [
     cta: { label: 'Request a Quote', to: '/request-a-quote' },
     cta2: { label: 'Explore Our Solutions', to: '/products-supply' },
     layout: 'center',
-    images: ['/images/hero-industrial.jpg'],
+    images: [IMG.A01.src],
   },
   {
     tab: 'Mining Solutions',
@@ -39,7 +40,7 @@ const SLIDES: Slide[] = [
     cta: { label: 'Explore Mining Solutions', to: '/mining-solutions' },
     cta2: { label: 'Send a Mining RFQ', to: '/request-a-quote?industry=Mining' },
     layout: 'split',
-    images: ['/images/mining-hero.jpg', '/images/cat-pumps-valves.jpg', '/images/cat-ppe-lifting.jpg', '/images/hero-industrial.jpg'],
+    images: [IMG.A02.src],
   },
   {
     tab: 'Johannesburg Desk',
@@ -50,7 +51,7 @@ const SLIDES: Slide[] = [
       'International access only creates value when it can be converted into reliable local delivery. SmartWays connects clients in the DRC to qualified manufacturers, distributors, workshops and specialist partners while maintaining one local commercial and execution interface.',
     cta: { label: 'Send Us Your RFQ', to: '/request-a-quote' },
     layout: 'split',
-    images: ['/images/logistics-execution.jpg', '/images/hero-industrial.jpg', '/images/cat-electrical-energy.jpg', '/images/cat-pumps-valves.jpg'],
+    images: [IMG.A03.src],
   },
   {
     tab: 'Execution Model',
@@ -60,7 +61,7 @@ const SLIDES: Slide[] = [
     text: 'One accountable interface from requirement to compliant delivery and post-delivery support.',
     cta: { label: 'Request a Quote', to: '/request-a-quote' },
     layout: 'split',
-    images: ['/images/cat-pumps-valves.jpg', '/images/logistics-execution.jpg', '/images/cat-ppe-lifting.jpg', '/images/mining-hero.jpg'],
+    images: [IMG.A04.src],
   },
   {
     tab: 'Capabilities',
@@ -71,7 +72,7 @@ const SLIDES: Slide[] = [
       'SmartWays combines procurement with the capabilities needed to move, deploy, install and support solutions on the ground.',
     cta: { label: 'Capabilities', to: '/capabilities' },
     layout: 'split',
-    images: ['/images/cat-ppe-lifting.jpg', '/images/cat-electrical-energy.jpg', '/images/logistics-execution.jpg', '/images/hero-industrial.jpg'],
+    images: [IMG.A05.src],
   },
   {
     tab: 'Request a Quote',
@@ -82,7 +83,7 @@ const SLIDES: Slide[] = [
       'The more complete the technical and delivery information, the faster we can qualify the requirement and coordinate a compliant response.',
     cta: { label: 'Send RFQ', to: '/request-a-quote' },
     layout: 'split',
-    images: ['/images/cat-electrical-energy.jpg', '/images/cat-ppe-lifting.jpg', '/images/cat-pumps-valves.jpg', '/images/logistics-execution.jpg'],
+    images: [IMG.A06.src],
   },
 ];
 
@@ -155,7 +156,7 @@ export function SpotlightHero() {
             <img
               key={s.tab}
               src={s.images[0]}
-              alt=""
+              alt={i === index ? altOf(s.images[0]) : ''}
               className={i === index ? 'is-active' : ''}
               loading={i === 0 ? 'eager' : 'lazy'}
             />

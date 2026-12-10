@@ -1,4 +1,5 @@
 import { brand } from './Brand';
+import { altOf } from '../data/images';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -87,7 +88,7 @@ export function NvTopic({ id, title, intro, links, cards, tone = 'light' }: Prop
           {cards.map((c) => (
             <Link key={c.key} to={c.to} className="nv-card">
               <span className="nv-card-media">
-                <img src={c.image} alt="" loading="lazy" />
+                <img src={c.image} alt={altOf(c.image)} loading="lazy" />
               </span>
               <span className="nv-card-body">
                 {c.kicker && <span className="nv-card-kicker">{brand(c.kicker)}</span>}

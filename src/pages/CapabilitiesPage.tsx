@@ -1,4 +1,5 @@
 import { brand } from '../components/Brand';
+import { IMG, altOf } from '../data/images';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { CAPABILITIES } from '../data/siteContent';
@@ -9,7 +10,7 @@ export function CapabilitiesPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/logistics-execution.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P03.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
           <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
@@ -43,7 +44,7 @@ export function CapabilitiesPage() {
                 className="surface-card capability-row"
                 style={{ scrollMarginTop: 110 }}
               >
-                <img className="capability-row-media" src={unit.image} alt="" loading="lazy" />
+                <img className="capability-row-media" src={unit.image} alt={altOf(unit.image)} loading="lazy" />
                 <div className="capability-row-body">
                 <span className="tag-pill" style={{ alignSelf: 'flex-start' }}>
                   {unit.role}

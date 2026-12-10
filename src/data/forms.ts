@@ -1,3 +1,4 @@
+import { IMG } from './images';
 /* Form profiles: each Request-a-Quote item and each contact topic gets its own heading, intro,
    picture and specific questions. The generic fields (company, contact, email...) stay common. */
 
@@ -41,7 +42,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Pumps & Water',
     intro: 'Dewatering, transfer, slurry and process pumps, controls and spares. Share the duty point and the fluid so we can match the right pump.',
-    image: '/images/cat-pumps-valves.jpg',
+    image: IMG.B05.src,
     descriptionLabel: 'Pump or spare required (make, model, part number)',
     descriptionPlaceholder: 'e.g. Submersible dewatering pump, or impeller for Warman 6/4 AH',
     fields: [
@@ -59,7 +60,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Valves, Pipes & Hoses',
     intro: 'Valves, HDPE, fittings, couplings, discharge and hydraulic hose. Sizes, pressure class and material are the key details.',
-    image: '/images/cat-pumps-valves.jpg',
+    image: IMG.B06.src,
     descriptionLabel: 'Items required (type, size, quantity per line)',
     descriptionPlaceholder: 'e.g. 20 x DN150 PN16 knife gate valves; 300 m HDPE PE100 SDR11 250 mm',
     fields: [
@@ -77,7 +78,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'MRO & Rotating Equipment',
     intro: 'Bearings, seals, gearboxes, couplings and rotating spares. The OEM reference or the nameplate is the fastest way to the right part.',
-    image: '/images/hero-industrial.jpg',
+    image: IMG.B01.src,
     descriptionLabel: 'Parts required (OEM, part number, quantity)',
     descriptionPlaceholder: 'e.g. SKF 22220 E x 12; mechanical seal for KSB Etanorm 100-250',
     fields: [
@@ -93,7 +94,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Electrical & Power',
     intro: 'Motors, drives, switchgear, cables, lighting and power-continuity items. Voltage and rating come first.',
-    image: '/images/cat-electrical-energy.jpg',
+    image: IMG.B11.src,
     descriptionLabel: 'Items required (type, rating, quantity)',
     descriptionPlaceholder: 'e.g. 3 x 75 kW 4-pole IE3 motors; 500 m 95 mm² 4-core SWA cable',
     fields: [
@@ -110,7 +111,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'PPE, HSE & Environmental',
     intro: 'Compliant PPE, LOTO, spill control, fire and gas safety. Tell us the headcount, sizes and the standards your site requires.',
-    image: '/images/cat-ppe-lifting.jpg',
+    image: IMG.B08.src,
     descriptionLabel: 'Items required (product, size breakdown, quantity)',
     descriptionPlaceholder: 'e.g. 120 safety boots (sizes 40-46), 200 hard hats with chin strap, 10 spill kits 240 L',
     fields: [
@@ -126,7 +127,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Workshop & Tools',
     intro: 'Hand and power tools, workshop equipment and consumables, single items or full workshop kits.',
-    image: '/images/cat-ppe-lifting.jpg',
+    image: IMG.B09.src,
     descriptionLabel: 'Tools or kit required (brand, model, quantity)',
     descriptionPlaceholder: 'e.g. 4 x cordless impact wrench 1/2", 2 x 300 A welding machines',
     fields: [
@@ -142,7 +143,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Lifting & Material Handling',
     intro: 'Slings, shackles, hoists, chain blocks and handling equipment, supplied with certificates.',
-    image: '/images/cat-ppe-lifting.jpg',
+    image: IMG.B10.src,
     descriptionLabel: 'Equipment required (type, capacity, length, quantity)',
     descriptionPlaceholder: 'e.g. 10 x 5 t round slings 4 m; 2 x 3 t chain blocks 6 m lift',
     fields: [
@@ -158,7 +159,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Fleet, Tyres & Mobile Equipment',
     intro: 'Tyres, filters, wear parts and service kits for trucks, LDVs and mobile machines.',
-    image: '/images/logistics-execution.jpg',
+    image: IMG.B03.src,
     descriptionLabel: 'Parts or tyres required (reference, quantity)',
     descriptionPlaceholder: 'e.g. 12 x 29.5R25 tyres; 250-hour service kits for CAT 320',
     fields: [
@@ -174,7 +175,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Filtration & Lubrication',
     intro: 'Oil, fuel, air and hydraulic filters, lubricants and lubrication equipment.',
-    image: '/images/cat-pumps-valves.jpg',
+    image: IMG.B07.src,
     descriptionLabel: 'Filters or lubricants required (reference, quantity)',
     descriptionPlaceholder: 'e.g. Fleetguard LF9009 x 40; 20 drums hydraulic oil ISO VG 46',
     fields: [
@@ -190,7 +191,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Industrial & Site Supplies',
     intro: 'Consumables and general site supplies, from a single basket to scheduled replenishment.',
-    image: '/images/logistics-execution.jpg',
+    image: IMG.B04.src,
     descriptionLabel: 'Items required (list with quantities)',
     descriptionPlaceholder: 'Paste your basket or list the items, one per line',
     fields: [
@@ -205,7 +206,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Energy Solutions',
     intro: 'Solar, hybrid, battery and inverter solutions. Load and autonomy define the system.',
-    image: '/images/cat-electrical-energy.jpg',
+    image: IMG.B12.src,
     descriptionLabel: 'What should the system power?',
     descriptionPlaceholder: 'e.g. Camp of 40 people, telecom site, pumping station...',
     fields: [
@@ -221,7 +222,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Products & Supply',
     title: 'Specialist Sourcing',
     intro: 'Hard-to-find, obsolete or specialist items. Give us everything you know about the part and we will search our network.',
-    image: '/images/hero-industrial.jpg',
+    image: IMG.B02.src,
     descriptionLabel: 'Item to source (all known references)',
     descriptionPlaceholder: 'Manufacturer, model, part number, serial number, alternatives accepted...',
     fields: [
@@ -234,12 +235,12 @@ export const RFQ_PROFILES: RfqProfile[] = [
 
   /* ---------- Mining Solutions ---------- */
   ...[
-    ['Water Management', 'Dewatering, pumps, piping, valves, fluid transfer, monitoring and critical pump spares.', '/images/mining-hero.jpg', 'e.g. Pit dewatering at 300 m³/h, 120 m head'],
-    ['Plant & Process', 'Conveyors, rotating MRO, filtration, lubrication, wear components, instrumentation and process support.', '/images/cat-ppe-lifting.jpg', 'e.g. Conveyor idlers and belt 1200 mm, crusher wear parts'],
-    ['Mobile Equipment & Workshop', 'Fleet service kits, hydraulics, tooling, lifting accessories and workshop consumables.', '/images/hero-industrial.jpg', 'e.g. Service kits for 6 x CAT 777, hydraulic hoses'],
-    ['Power & Electrical', 'Motors, drives, cables, distribution, controls, UPS, lighting and power-continuity items.', '/images/cat-electrical-energy.jpg', 'e.g. 250 kW motor 525 V, MCC spares'],
-    ['HSE & Environmental', 'PPE, LOTO, fire and gas safety, spill control, dust suppression and water protection.', '/images/cat-ppe-lifting.jpg', 'e.g. PPE for 300 workers, LOTO stations'],
-    ['Laboratory & Site Support', 'Sampling, assay consumables, instruments, calibration support, gases and essential site supplies.', '/images/cat-pumps-valves.jpg', 'e.g. Fire assay crucibles, calibration gases'],
+    ['Water Management', 'Dewatering, pumps, piping, valves, fluid transfer, monitoring and critical pump spares.', IMG.D02.src, 'e.g. Pit dewatering at 300 m³/h, 120 m head'],
+    ['Plant & Process', 'Conveyors, rotating MRO, filtration, lubrication, wear components, instrumentation and process support.', IMG.D05.src, 'e.g. Conveyor idlers and belt 1200 mm, crusher wear parts'],
+    ['Mobile Equipment & Workshop', 'Fleet service kits, hydraulics, tooling, lifting accessories and workshop consumables.', IMG.D01.src, 'e.g. Service kits for 6 x CAT 777, hydraulic hoses'],
+    ['Power & Electrical', 'Motors, drives, cables, distribution, controls, UPS, lighting and power-continuity items.', IMG.D04.src, 'e.g. 250 kW motor 525 V, MCC spares'],
+    ['HSE & Environmental', 'PPE, LOTO, fire and gas safety, spill control, dust suppression and water protection.', IMG.D03.src, 'e.g. PPE for 300 workers, LOTO stations'],
+    ['Laboratory & Site Support', 'Sampling, assay consumables, instruments, calibration support, gases and essential site supplies.', IMG.D06.src, 'e.g. Fire assay crucibles, calibration gases'],
   ].map(([title, intro, image, ph]) => ({
     key: title,
     group: 'Mining Solutions' as const,
@@ -263,7 +264,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Capabilities',
     title: 'SmartServe',
     intro: 'Industrial supply, MRO, PPE/HSE, consumables and selected site services through one accountable interface.',
-    image: '/images/cat-ppe-lifting.jpg',
+    image: IMG.G01.src,
     descriptionLabel: 'What do you need supplied or serviced?',
     descriptionPlaceholder: 'Items, services and quantities',
     fields: [
@@ -278,7 +279,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Capabilities',
     title: 'SmartLogistics',
     intro: 'Procurement coordination, freight, consolidation, import support, distribution and last-mile delivery.',
-    image: '/images/logistics-execution.jpg',
+    image: IMG.G02.src,
     descriptionLabel: 'Goods to move (nature, weight, volume, packaging)',
     descriptionPlaceholder: 'e.g. 2 x 40 ft containers of mining spares, 18 t',
     fields: [
@@ -295,7 +296,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Capabilities',
     title: 'SmartConstruct',
     intro: 'Office and retail fit-out, technical works, construction, rehabilitation and maintenance.',
-    image: '/images/hero-industrial.jpg',
+    image: IMG.G03.src,
     descriptionLabel: 'Describe the works',
     descriptionPlaceholder: 'e.g. Fit-out of 600 m² offices, rehabilitation of a warehouse roof',
     fields: [
@@ -311,7 +312,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Capabilities',
     title: 'SmartEnergy',
     intro: 'Power, electrical and renewable-energy equipment, deployment and partner-led technical solutions.',
-    image: '/images/cat-electrical-energy.jpg',
+    image: IMG.G04.src,
     descriptionLabel: 'What should be powered or improved?',
     descriptionPlaceholder: 'e.g. Reduce diesel use at a 200 kW site, UPS for a data room',
     fields: [
@@ -326,7 +327,7 @@ export const RFQ_PROFILES: RfqProfile[] = [
     group: 'Capabilities',
     title: 'DigitalWay',
     intro: 'Digital platforms, field activation, reporting, asset tracking and workflow enablement.',
-    image: '/images/digitalway.svg',
+    image: IMG.G05.src,
     descriptionLabel: 'What would you like to digitise or track?',
     descriptionPlaceholder: 'e.g. Delivery tracking dashboard, retail audits in 300 outlets',
     fields: [
@@ -343,7 +344,7 @@ export const RFQ_DEFAULT: RfqProfile = {
   group: 'General',
   title: 'Tell Us What Your Operation Needs',
   intro: 'The more complete the technical and delivery information, the faster we can qualify the requirement and coordinate a compliant response.',
-  image: '/images/hero-industrial.jpg',
+  image: IMG.P08.src,
   descriptionLabel: 'Item description / manufacturer / model / part number',
   descriptionPlaceholder: '',
   fields: [SUPPLY_MODEL],

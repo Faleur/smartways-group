@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { IMG } from '../data/images';
 import { ArrowRight } from 'lucide-react';
 import { INDUSTRIES } from '../data/siteContent';
 import { ConversionBanner } from '../components/ConversionBanner';
@@ -8,7 +9,7 @@ export function IndustriesPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/hero-industrial.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P02.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
           <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>

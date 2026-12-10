@@ -1,4 +1,5 @@
 import { brand } from './Brand';
+import { IMG } from '../data/images';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react';
@@ -49,7 +50,7 @@ const MEGA_MENUS: MegaMenu[] = [
         label: 'SmartWays Mining Solutions',
         to: '/mining-solutions',
         desc: 'Integrated supply, MRO and site support for mining operations',
-        image: '/images/mining-hero.jpg',
+        image: IMG.G06.src,
       },
     ],
     cta: { label: 'Capabilities', to: '/capabilities' },

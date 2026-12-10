@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { IMG } from '../data/images';
 import { ArrowRight, Globe2, Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACT_DETAILS, CONTACT_ROUTES, OFFICES } from '../data/siteContent';
 import { ContactForm } from '../components/ContactForm';
@@ -10,7 +11,7 @@ export function ContactPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/cat-electrical-energy.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P07.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
           <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>

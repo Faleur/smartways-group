@@ -7,6 +7,7 @@ import {
   SOURCING_HUBS,
   SUPPLY_CATEGORIES,
 } from '../data/siteContent';
+import { IMG } from '../data/images';
 import { SpotlightHero } from '../components/SpotlightHero';
 import { NvTopic, type TopicCard } from '../components/NvTopic';
 import { WhySmartWays } from '../components/WhySmartWays';
@@ -14,15 +15,47 @@ import { WhySmartWays } from '../components/WhySmartWays';
 /* Every visible string on this page comes from
    "SmartWays Group, Website Positioning & Content Pack" (docx). */
 
-const POOL = [
-  '/images/hero-industrial.jpg',
-  '/images/cat-pumps-valves.jpg',
-  '/images/logistics-execution.jpg',
-  '/images/cat-electrical-energy.jpg',
-  '/images/mining-hero.jpg',
-  '/images/cat-ppe-lifting.jpg',
-];
-const img = (i: number) => POOL[i % POOL.length];
+/* One photo per card, as in the SmartWays image plan. */
+const GAIN_IMG: Record<string, string> = {
+  risk: IMG.C01.src,
+  control: IMG.C02.src,
+  friction: IMG.C03.src,
+  scalable: IMG.C04.src,
+  response: IMG.C05.src,
+};
+const MINING_IMG: Record<string, string> = {
+  'Mobile Equipment & Workshop': IMG.D01.src,
+  'Water Management': IMG.D02.src,
+  'HSE & Environmental': IMG.D03.src,
+  'Power & Electrical': IMG.D04.src,
+  'Plant & Process': IMG.D05.src,
+  'Laboratory & Site Support': IMG.D06.src,
+};
+const EXEC_IMG: Record<string, string> = {
+  DISCOVER: IMG.E01.src,
+  QUALIFY: IMG.E02.src,
+  SPECIFY: IMG.E03.src,
+  SOURCE: IMG.E04.src,
+  DELIVER: IMG.E05.src,
+  SUPPORT: IMG.E06.src,
+};
+/* Telecommunications (F02) has no photo yet: the plan asks for one to be supplied. */
+const INDUSTRY_IMG: Record<string, string> = {
+  mining: IMG.F01.src,
+  telecommunications: IMG.F01.src,
+  manufacturing: IMG.F03.src,
+  'energy-oil-gas': IMG.F04.src,
+  'construction-infrastructure': IMG.F05.src,
+  'fmcg-distribution': IMG.F06.src,
+};
+const HUB_IMG: Record<string, string> = {
+  'turkiye-europe': IMG.H01.src,
+  sa: IMG.H02.src,
+  drc: IMG.H03.src,
+  asia: IMG.H04.src,
+  dubai: IMG.H05.src,
+  jhb: IMG.H06.src,
+};
 
 const SUPPLY_CARDS: TopicCard[] = SUPPLY_CATEGORIES.map((c) => ({
   key: c.id,
@@ -48,28 +81,28 @@ const GAIN_CARDS: TopicCard[] = [
     title: 'Scalable relationships',
     text: 'Spot orders can evolve into recurring baskets, frameworks, call-off, kitting or managed supply.',
   },
-].map((c, i) => ({ ...c, image: img(i + 1), kicker: 'What Clients Gain', to: '/about' }));
+].map((c) => ({ ...c, image: GAIN_IMG[c.key], kicker: 'What Clients Gain', to: '/about' }));
 
-const MINING_CARDS: TopicCard[] = MINING_PLATFORMS.map((p, i) => ({
+const MINING_CARDS: TopicCard[] = MINING_PLATFORMS.map((p) => ({
   key: p.number,
-  image: img(i + 4),
+  image: MINING_IMG[p.title],
   kicker: 'Six Solution Platforms',
   title: p.title,
   text: p.summary,
   to: '/mining-solutions',
 }));
 
-const EXECUTION_CARDS: TopicCard[] = EXECUTION_MODEL.map((s, i) => ({
+const EXECUTION_CARDS: TopicCard[] = EXECUTION_MODEL.map((s) => ({
   key: s.number,
-  image: img(i + 2),
+  image: EXEC_IMG[s.title],
   title: s.title,
   text: s.summary,
   to: '/about',
 }));
 
-const INDUSTRY_CARDS: TopicCard[] = INDUSTRIES.map((s, i) => ({
+const INDUSTRY_CARDS: TopicCard[] = INDUSTRIES.map((s) => ({
   key: s.id,
-  image: s.id === 'mining' ? '/images/mining-hero.jpg' : img(i),
+  image: INDUSTRY_IMG[s.id],
   kicker: 'Industries We Serve',
   title: s.title,
   text: s.homeSummary,
@@ -86,9 +119,9 @@ const CAPABILITY_CARDS: TopicCard[] = CAPABILITIES.map((u) => ({
   to: `/capabilities#${u.id}`,
 }));
 
-const SOURCING_CARDS: TopicCard[] = SOURCING_HUBS.map((h, i) => ({
+const SOURCING_CARDS: TopicCard[] = SOURCING_HUBS.map((h) => ({
   key: h.id,
-  image: img(i + 2),
+  image: HUB_IMG[h.id],
   title: h.name,
   text: h.role,
   to: '/about',

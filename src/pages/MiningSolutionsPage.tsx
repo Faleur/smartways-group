@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { IMG } from '../data/images';
 import { ArrowRight } from 'lucide-react';
 import { MINING_PLATFORMS } from '../data/siteContent';
 import { ExecutionModelSection } from '../components/ExecutionModelSection';
@@ -9,7 +10,7 @@ export function MiningSolutionsPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/mining-hero.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P04.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
           <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
