@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 type Slide = {
   tab: string;
   tabTitle: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   tagline?: string;
   text: string;
@@ -20,7 +20,6 @@ const SLIDES: Slide[] = [
   {
     tab: 'SmartWays Group',
     tabTitle: 'Industrial Procurement & Integrated Operations Partner in the DRC',
-    eyebrow: 'SmartWays Group',
     title: 'Industrial Procurement & Integrated Operations Partner in the DRC',
     tagline: 'Global sourcing. Local execution. Reliable delivery.',
     text:
@@ -132,7 +131,7 @@ export function SpotlightHero() {
               aria-hidden={i !== index}
               inert={i !== index ? true : undefined}
             >
-              <p className="sw-hero-eyebrow">{brand(sl.eyebrow)}</p>
+              {sl.eyebrow && <p className="sw-hero-eyebrow">{brand(sl.eyebrow)}</p>}
               {i === index ? (
                 <h1 className="sw-hero-title">{brand(sl.title)}</h1>
               ) : (
