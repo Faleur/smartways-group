@@ -44,7 +44,7 @@ export function ContactPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 24 }}>
                 {CONTACT_ROUTES.map((route) => (
                   <div key={route.email} className="surface-card" style={{ padding: 20 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
                       <h3 style={{ fontSize: 18 }}>{route.label}</h3>
                       <a
                         href={`mailto:${route.email}`}

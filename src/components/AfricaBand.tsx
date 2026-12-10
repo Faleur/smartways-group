@@ -1,14 +1,6 @@
 import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
 
 /* Africa presence, shown at the bottom of every page above the footer columns. */
-const PLACES = [
-  { city: 'Kinshasa', country: 'DR Congo', role: 'Head office and client interface' },
-  { city: 'Lubumbashi', country: 'DR Congo', role: 'Regional operating office, Katanga' },
-  { city: 'Lualaba', country: 'DR Congo', role: 'Regional operating office, Copperbelt mining region' },
-  { city: 'Johannesburg', country: 'South Africa', role: 'Southern Africa Desk: sourcing, verification, expediting' },
-];
-
 export function AfricaBand() {
   return (
     <section className="sw-africa" aria-labelledby="sw-africa-title">
@@ -27,19 +19,6 @@ export function AfricaBand() {
             Talk to our team in Africa
           </Link>
         </div>
-        <ul className="sw-africa-places">
-          {PLACES.map((p) => (
-            <li key={p.city} className="sw-africa-place">
-              <MapPin size={22} aria-hidden="true" />
-              <span>
-                <strong>
-                  {p.city}, {p.country}
-                </strong>
-                <span>{p.role}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
