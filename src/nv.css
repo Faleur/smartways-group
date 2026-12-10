@@ -981,3 +981,47 @@ font[style] { background: none !important; box-shadow: none !important; }
 @media (max-width: 767px) {
   .nv-topic-text, .sw-hero-text, .page-hero-content p, .section p { text-align: left; hyphens: manual; }
 }
+
+/* ===== CTA system (site-wide): pill buttons with a sliding arrow ===== */
+.nv-btn, .btn, .sw-africa .sw-africa-link {
+  position: relative; display: inline-flex !important; align-items: center; justify-content: center; gap: 10px;
+  height: 48px !important; padding: 0 22px 0 26px !important; border-radius: 999px !important;
+  font: 700 15px/1 var(--nv-font) !important; letter-spacing: .01em; text-transform: none; text-decoration: none !important;
+  border: 2px solid var(--sw-red) !important; white-space: nowrap; cursor: pointer;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.btn-sm { height: 40px !important; padding: 0 18px 0 20px !important; font-size: 14px !important; }
+.nv-btn::after, .btn::after, .sw-africa .sw-africa-link::after {
+  content: ''; flex: none; width: 7px; height: 7px; margin-left: 2px;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg);
+  transition: transform .25s ease;
+}
+.nv-btn:hover::after, .btn:hover::after, .sw-africa .sw-africa-link:hover::after { transform: translateX(4px) rotate(45deg); }
+button.nv-btn[type="button"]::after, .sw-news-submit::after { display: none; }
+
+/* Primary: solid red */
+.nv-btn, .btn-primary { background: var(--sw-red) !important; color: #fff !important; box-shadow: 0 6px 18px rgba(235, 63, 58, .25); }
+.nv-btn:hover, .btn-primary:hover { background: #d4322d !important; border-color: #d4322d !important; color: #fff !important;
+  box-shadow: 0 10px 24px rgba(235, 63, 58, .35); transform: translateY(-1px); }
+
+/* Secondary: white with red outline, fills red on hover */
+.nv-btn--ghost, .btn-secondary-dark, .btn-secondary-light {
+  background: #fff !important; color: var(--sw-red) !important; border-color: var(--sw-red) !important; box-shadow: none;
+}
+.nv-btn--ghost:hover, .btn-secondary-dark:hover, .btn-secondary-light:hover {
+  background: var(--sw-red) !important; color: #fff !important; border-color: var(--sw-red) !important;
+  box-shadow: 0 10px 24px rgba(235, 63, 58, .3); transform: translateY(-1px);
+}
+
+/* On red backgrounds: solid white, turns outline on hover */
+.sw-africa .sw-africa-link { background: #fff !important; color: var(--sw-red) !important; border-color: #fff !important; margin-top: 26px; }
+.sw-africa .sw-africa-link:hover { background: transparent !important; color: #fff !important; border-color: #fff !important; transform: translateY(-1px); }
+
+.nv-btn:focus-visible, .btn:focus-visible, .sw-africa-link:focus-visible { outline: 3px solid rgba(235, 63, 58, .45); outline-offset: 3px; }
+.nv-btn:active, .btn:active { transform: translateY(0) scale(.98); }
+.btn:disabled, .nv-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+.nv-hero-actions, .sw-hero-actions, .page-hero-actions { gap: 14px !important; flex-wrap: wrap; }
+@media (max-width: 767px) {
+  .nv-btn, .btn, .sw-africa .sw-africa-link { height: 46px !important; padding: 0 18px 0 20px !important; font-size: 14.5px !important; }
+}
+.nv-closing-col .nv-hero-actions { justify-content: center; }
