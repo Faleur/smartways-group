@@ -1,7 +1,6 @@
 import { brand } from './Brand';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 type Slide = {
   tab: string;
@@ -72,7 +71,7 @@ const SLIDES: Slide[] = [
       'SmartWays combines procurement with the capabilities needed to move, deploy, install and support solutions on the ground.',
     cta: { label: 'Capabilities', to: '/capabilities' },
     layout: 'split',
-    images: ['/images/hero-industrial.jpg', '/images/cat-electrical-energy.jpg', '/images/logistics-execution.jpg', '/images/cat-ppe-lifting.jpg'],
+    images: ['/images/cat-ppe-lifting.jpg', '/images/cat-electrical-energy.jpg', '/images/logistics-execution.jpg', '/images/hero-industrial.jpg'],
   },
   {
     tab: 'Request a Quote',
@@ -91,19 +90,18 @@ const DURATION = 7000;
 
 export function SpotlightHero() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const [touchX, setTouchX] = useState<number | null>(null);
   const total = SLIDES.length;
   const go = (i: number) => setIndex(((i % total) + total) % total);
 
   useEffect(() => {
-    if (paused || hover) return;
+    if (hover) return;
     const t = window.setTimeout(() => setIndex((i) => (i + 1) % total), DURATION);
     return () => window.clearTimeout(t);
-  }, [index, paused, hover, total]);
+  }, [index, hover, total]);
 
-  const running = !paused && !hover;
+  const running = !hover;
   const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
@@ -183,6 +181,7 @@ export function SpotlightHero() {
             >
               <span className="sw-hero-step-num">{pad(i + 1)}</span>
               <span className="sw-hero-step-label">{brand(s.tab)}</span>
+              <span className="sw-hero-step-desc">{brand(s.tabTitle)}</span>
               <span className="sw-hero-step-bar">
                 <span
                   className="sw-hero-step-fill"
@@ -195,22 +194,6 @@ export function SpotlightHero() {
               </span>
             </button>
           ))}
-        </div>
-        <div className="sw-hero-arrows">
-          <button type="button" className="sw-hero-arrow" onClick={() => go(index - 1)} aria-label="Previous slide">
-            <ChevronLeft size={18} strokeWidth={2.5} />
-          </button>
-          <button
-            type="button"
-            className="sw-hero-arrow sw-hero-arrow--ghost"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'}
-          >
-            {paused ? <Play size={16} /> : <Pause size={16} />}
-          </button>
-          <button type="button" className="sw-hero-arrow" onClick={() => go(index + 1)} aria-label="Next slide">
-            <ChevronRight size={18} strokeWidth={2.5} />
-          </button>
         </div>
       </div>
     </section>

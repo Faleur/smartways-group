@@ -854,3 +854,15 @@ font[style] { background: none !important; box-shadow: none !important; }
   .sw-hero-nav { padding: 28px 60px 28px; }
   .sw-hero-text { max-width: none; }
 }
+/* Slider steps: number, name and description, no arrows */
+.sw-hero-nav { display: block; }
+.sw-hero-steps { gap: 28px; }
+.sw-hero-step { order: 0; }
+.sw-hero-step-bar { order: -1; margin: 0 0 12px; height: 4px; }
+.sw-hero-step-desc {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 44px;
+  font: 400 15px/22px var(--nv-font); color: #636363;
+}
+.sw-hero-step.is-active .sw-hero-step-desc, .sw-hero-step:hover .sw-hero-step-desc { color: #1a1a1a; }
+@media (max-width: 1100px) { .sw-hero-step-desc { display: none; } .sw-hero-step-bar { margin-bottom: 8px; } }
+@media (max-width: 767px) { .sw-hero-step-bar { margin: 0; } .sw-hero-step { padding: 14px 0; } }
