@@ -446,7 +446,7 @@ export const CONTACT_TOPICS: ContactTopic[] = [
     messagePlaceholder: 'A few lines about you and your experience',
     fields: [
       { id: 'position', label: 'Position of interest', type: 'select', options: ['Procurement', 'Logistics', 'Engineering coordination', 'Field execution', 'Finance / admin', 'Other'], required: true },
-      { id: 'location', label: 'Preferred location', type: 'select', options: ['Kinshasa', 'Lubumbashi', 'Johannesburg', 'Any'] },
+      { id: 'location', label: 'Preferred location', type: 'select', options: ['Kinshasa', 'Lubumbashi', 'Lualaba', 'Johannesburg', 'Any'] },
       { id: 'experience', label: 'Years of experience', type: 'number' },
     ],
     allowUpload: 'CV (PDF or Word)',

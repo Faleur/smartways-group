@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Globe2, Mail, MapPin, Phone } from 'lucide-react';
-import { CONTACT_ROUTES, OFFICES, SOURCING_HUBS } from '../data/siteContent';
+import { CONTACT_DETAILS, CONTACT_ROUTES, OFFICES } from '../data/siteContent';
 import { ContactForm } from '../components/ContactForm';
 
 /* docx section 3 ("Contact points, locations and enquiry routes"), section 12 contact routing,
    section 9 Southern Africa Desk; office details as supplied by SmartWays. */
-const JHB = SOURCING_HUBS.find((h) => h.id === 'jhb');
 
 export function ContactPage() {
   return (
@@ -60,7 +59,7 @@ export function ContactPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-              <h2 className="section-title">Our Offices</h2>
+              <h2 className="section-title">Our Footprint</h2>
               {OFFICES.map((o) => (
                 <div key={o.title} className="surface-card" style={{ borderLeft: '4px solid var(--brand-red)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -68,7 +67,7 @@ export function ContactPage() {
                     <h3 style={{ fontSize: 20 }}>{o.title}</h3>
                   </div>
                   <address style={{ fontStyle: 'normal', fontSize: 15, lineHeight: 1.6, color: 'var(--text-secondary)' }}>
-                    {o.lines.map((l) => (
+                    {(o.lines ?? [o.role]).map((l) => (
                       <div key={l}>{l}</div>
                     ))}
                   </address>
@@ -85,15 +84,20 @@ export function ContactPage() {
                 </div>
               ))}
 
-              {JHB && (
-                <div className="surface-card" style={{ borderLeft: '4px solid var(--brand-red)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <MapPin size={20} color="#eb3f3a" />
-                    <h3 style={{ fontSize: 20 }}>{JHB.name}</h3>
-                  </div>
-                  <p>{JHB.role}</p>
+              <div className="surface-card" style={{ borderLeft: '4px solid var(--brand-red)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <Globe2 size={20} color="#eb3f3a" />
+                  <h3 style={{ fontSize: 20 }}>Website</h3>
                 </div>
-              )}
+                <a
+                  href={`https://${CONTACT_DETAILS.website}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: 15, fontWeight: 600, color: 'var(--brand-red)' }}
+                >
+                  {CONTACT_DETAILS.website}
+                </a>
+              </div>
 
               <div className="dark-card" style={{ color: '#ffffff' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>

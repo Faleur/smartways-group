@@ -466,7 +466,7 @@ export const SOURCING_HUBS: SourcingHub[] = [
   {
     id: 'drc',
     name: 'DRC Client Interface',
-    region: 'Kinshasa HQ & Key DRC Corridors',
+    region: 'Kinshasa HQ, Lubumbashi & Lualaba',
     role: 'Requirement capture, client coordination, compliance workflow, documentation, delivery follow-up and local execution.',
     type: 'execution',
     coordinates: { x: 52, y: 58 },
@@ -525,6 +525,16 @@ export const CONTACT_ROUTES = [
     purpose: 'RFQs, BOMs, technical datasheets, supplier qualifications and urgent spares.',
   },
   {
+    label: 'Sales enquiries',
+    email: 'sales@smartwayscongo.com',
+    purpose: 'Quotations, orders, product availability and account follow-up.',
+  },
+  {
+    label: 'Direct contact: Nathalie Kalakonga',
+    email: 'nathalie.kalakonga@smartwayscongo.com',
+    purpose: 'Direct line for clients and partners.',
+  },
+  {
     label: 'Commercial enquiries',
     email: 'commercial@smartwayscongo.com',
     purpose: 'Framework agreements, multi-site supply programmes and industry partnerships.',
@@ -541,16 +551,31 @@ export const CONTACT_ROUTES = [
   },
 ];
 
-/* Office details as supplied by SmartWays (not in the docx). */
-export const OFFICES: { title: string; lines: string[]; phones?: string[] }[] = [
+/* Contact details and footprint as supplied by SmartWays (contact card, 2026). */
+export const CONTACT_DETAILS = {
+  emails: ['procurement@smartwayscongo.com', 'sales@smartwayscongo.com', 'nathalie.kalakonga@smartwayscongo.com'],
+  phonesDrc: ['+243 858 728 940', '+243 962 969 204'],
+  phonesZa: ['+27 69 207 0262', '+27 73 457 8787'],
+  website: 'www.smartwayscongo.com',
+};
+
+export type Office = { title: string; place: string; role: string; lines?: string[]; phones?: string[] };
+
+export const OFFICES: Office[] = [
   {
-    title: 'Head Office, Kinshasa',
-    lines: ['COTEX Concession No. 63,', 'Colonel Mondjiba Avenue,', 'Kinshasa. Ref. ShowBuzz.'],
-    phones: ['+243 858 728 940', '+243 814 131 412'],
+    title: 'Kinshasa, head office',
+    place: 'Kinshasa',
+    role: 'Head office',
+    lines: ['Concession COTEX, 63 Avenue Colonel Mondjiba', 'Kinshasa, DR Congo'],
+    phones: CONTACT_DETAILS.phonesDrc,
   },
+  { title: 'Katanga, Lubumbashi', place: 'Lubumbashi', role: 'Regional operating office' },
+  { title: 'Lualaba', place: 'Lualaba', role: 'Regional operating office' },
   {
-    title: 'Office, Lubumbashi',
-    lines: ['Lubumbashi Municipality,', 'Golf District.', 'Registered Office Lubumbashi'],
+    title: 'Southern Africa desk, Johannesburg',
+    place: 'Johannesburg',
+    role: 'Supplier engagement, verification, site visits and expediting',
+    phones: CONTACT_DETAILS.phonesZa,
   },
 ];
 

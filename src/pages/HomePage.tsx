@@ -195,7 +195,7 @@ export function HomePage() {
         <NvTopic
           id="sourcing"
           title="Global Sourcing. Local Execution."
-          intro="SmartWays is headquartered in Kinshasa, with execution capacity in key DRC operating corridors and a Southern Africa Desk in Johannesburg supporting supplier engagement, verification, visits and logistics follow-up. International sourcing is coordinated through qualified routes in South Africa and Dubai, complemented by supplier access in Turkiye, Europe and Asia."
+          intro="SmartWays is headquartered in Kinshasa, with regional operating offices in Lubumbashi and Lualaba and a Southern Africa Desk in Johannesburg supporting supplier engagement, verification, visits and logistics follow-up. International sourcing is coordinated through qualified routes in South Africa and Dubai, complemented by supplier access in Turkiye, Europe and Asia."
           links={[
             { label: 'Send Us Your RFQ', to: '/request-a-quote' },
             { label: 'About', to: '/about' },

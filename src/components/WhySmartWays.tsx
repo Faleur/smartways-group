@@ -11,7 +11,7 @@ const POINTS = [
   {
     n: '02',
     title: 'Rooted in the DRC',
-    text: 'Head office in Kinshasa, an office in Lubumbashi and execution capacity in key DRC operating corridors, close to the sites we serve.',
+    text: 'Head office in Kinshasa and regional operating offices in Lubumbashi (Katanga) and Lualaba, close to the mining sites we serve.',
   },
   {
     n: '03',

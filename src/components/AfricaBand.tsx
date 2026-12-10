@@ -1,44 +1,74 @@
 import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
+import { Globe2, Mail, MapPin, Phone } from 'lucide-react';
+import { CONTACT_DETAILS, OFFICES } from '../data/siteContent';
 
-/* Africa presence, shown at the bottom of every page above the footer columns. */
-const PLACES = [
-  { city: 'Kinshasa', country: 'DR Congo', role: 'Head office and client interface' },
-  { city: 'Lubumbashi', country: 'DR Congo', role: 'Office serving the Copperbelt mining region' },
-  { city: 'Johannesburg', country: 'South Africa', role: 'Southern Africa Desk: sourcing, verification, expediting' },
-];
+const tel = (p: string) => `tel:${p.replace(/\s/g, '')}`;
 
+/* Red contact band at the top of every footer: contact details (left) and footprint (right),
+   as on the SmartWays contact card. */
 export function AfricaBand() {
+  const { emails, phonesDrc, phonesZa, website } = CONTACT_DETAILS;
   return (
     <section className="sw-africa" aria-labelledby="sw-africa-title">
       <div className="sw-africa-inner">
         <div className="sw-africa-copy">
-          <p className="sw-africa-eyebrow">SmartWays in Africa</p>
           <h2 className="sw-africa-title" id="sw-africa-title">
-            An African partner for African operations
+            Let&rsquo;s start with one operational requirement.
           </h2>
           <p className="sw-africa-text">
-            SmartWays was built in the Democratic Republic of Congo to serve the mines, plants, networks and projects
-            that drive Central and Southern Africa. We combine local presence in the DRC with a regional desk in
-            Johannesburg, so international sourcing turns into reliable delivery on African sites.
+            Share your RFQ, technical requirement, project scope or recurring supply challenge.{' '}
+            <span className="notranslate" translate="no">SmartWays</span> will structure the qualification, sourcing
+            and delivery pathway.
           </p>
-          <Link to="/contact?topic=general" className="sw-africa-link">
-            Talk to our team in Africa
+          <Link to="/request-a-quote" className="sw-africa-link">
+            Send an RFQ
           </Link>
-        </div>
-        <ul className="sw-africa-places">
-          {PLACES.map((p) => (
-            <li key={p.city} className="sw-africa-place">
-              <MapPin size={22} aria-hidden="true" />
-              <span>
-                <strong>
-                  {p.city}, {p.country}
-                </strong>
-                <span>{p.role}</span>
+          <ul className="sw-africa-contacts">
+            <li>
+              <Mail size={20} aria-hidden="true" />
+              <span className="sw-africa-values">
+                {emails.map((e) => (
+                  <a key={e} href={`mailto:${e}`}>
+                    {e}
+                  </a>
+                ))}
               </span>
             </li>
-          ))}
-        </ul>
+            <li>
+              <Phone size={20} aria-hidden="true" />
+              <span className="sw-africa-values">
+                {[...phonesDrc, ...phonesZa].map((p) => (
+                  <a key={p} href={tel(p)}>
+                    {p}
+                  </a>
+                ))}
+              </span>
+            </li>
+            <li>
+              <Globe2 size={20} aria-hidden="true" />
+              <span className="sw-africa-values">
+                <a href={`https://${website}`} target="_blank" rel="noopener noreferrer">
+                  {website}
+                </a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="sw-africa-foot">
+          <p className="sw-africa-badge">Our footprint</p>
+          <ul className="sw-africa-places">
+            {OFFICES.map((o) => (
+              <li key={o.title} className="sw-africa-place">
+                <MapPin size={24} aria-hidden="true" />
+                <span>
+                  <strong>{o.title}</strong>
+                  {o.lines ? <span>{o.lines[0]}</span> : <span>{o.role}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

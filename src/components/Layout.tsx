@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NvHeader } from './NvHeader';
-import { OFFICES } from '../data/siteContent';
 import { NvModal } from './NvModal';
 import { AfricaBand } from './AfricaBand';
 import { apiEnabled, meta, subscribeNewsletter } from '../lib/api';
@@ -132,29 +131,6 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="sw-footer-col">
-          <h2 className="sw-footer-head">Our Offices</h2>
-          {OFFICES.map((o) => (
-            <address key={o.title} className="sw-office">
-              <strong className="sw-office-title">{o.title}</strong>
-              <span className="sw-office-lines">
-                {o.lines.map((l) => (
-                  <span key={l}>{l}</span>
-                ))}
-              </span>
-              {o.phones && (
-                <span className="sw-office-phones">
-                  {o.phones.map((ph) => (
-                    <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`}>
-                      {ph}
-                    </a>
-                  ))}
-                </span>
-              )}
-            </address>
-          ))}
         </div>
 
         <div className="sw-footer-col">
