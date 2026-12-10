@@ -22,7 +22,7 @@ export function AfricaBand() {
             that drive Central and Southern Africa. We combine local presence in the DRC with a regional desk in
             Johannesburg, so international sourcing turns into reliable delivery on African sites.
           </p>
-          <Link to="/contact" className="sw-africa-link">
+          <Link to="/contact?topic=general" className="sw-africa-link">
             Talk to our team in Africa
           </Link>
         </div>

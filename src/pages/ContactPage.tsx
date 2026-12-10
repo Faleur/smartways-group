@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Globe2, Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACT_ROUTES, OFFICES, SOURCING_HUBS } from '../data/siteContent';
+import { ContactForm } from '../components/ContactForm';
 
 /* docx section 3 ("Contact points, locations and enquiry routes"), section 12 contact routing,
    section 9 Southern Africa Desk; office details as supplied by SmartWays. */
@@ -17,16 +18,25 @@ export function ContactPage() {
             Contact
           </div>
           <h1>Contact points, locations and enquiry routes.</h1>
+          <p>Write to the right team in a few seconds: choose your topic and the form adapts.</p>
           <div className="page-hero-actions">
-            <Link to="/request-a-quote" className="btn btn-primary">
+            <a href="#contact-form" className="btn btn-primary">
+              Write to us
+            </a>
+            <Link to="/request-a-quote" className="btn btn-secondary-dark">
               Request a Quote
-              <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
 
       <section className="section">
+        <div className="container sw-contact-wrap">
+          <ContactForm />
+        </div>
+      </section>
+
+      <section className="section section-surface">
         <div className="container">
           <div className="grid-2" style={{ gap: 36, alignItems: 'start' }}>
             <div>
@@ -76,7 +86,7 @@ export function ContactPage() {
               ))}
 
               {JHB && (
-                <div className="surface-card" style={{ borderLeft: '4px solid var(--bg-dark)' }}>
+                <div className="surface-card" style={{ borderLeft: '4px solid var(--brand-red)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <MapPin size={20} color="#eb3f3a" />
                     <h3 style={{ fontSize: 20 }}>{JHB.name}</h3>
@@ -90,7 +100,7 @@ export function ContactPage() {
                   <Globe2 size={20} color="#eb3f3a" />
                   <h3 style={{ fontSize: 20 }}>Global Sourcing. Local Execution.</h3>
                 </div>
-                <p style={{ fontSize: 14.5, color: '#cbd5e1', lineHeight: 1.6, marginBottom: 18 }}>
+                <p style={{ fontSize: 14.5, color: '#ccc', lineHeight: 1.6, marginBottom: 18 }}>
                   International sourcing is coordinated through qualified routes in South Africa and Dubai, complemented
                   by supplier access in Turkiye, Europe and Asia.
                 </p>

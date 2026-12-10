@@ -29,7 +29,7 @@ export function MiningSolutionsPage() {
               Submit an RFQ
               <ArrowRight size={16} />
             </Link>
-            <Link to="/contact" className="btn btn-secondary-dark">
+            <Link to="/contact?topic=mining" className="btn btn-secondary-dark">
               Talk to Our Mining Team
             </Link>
           </div>
@@ -81,6 +81,7 @@ export function MiningSolutionsPage() {
         description="Share one site requirement, asset family, recurring stock-out or planned maintenance need. SmartWays will structure the data request, supplier or partner gate, sourcing route and controlled first-supply model before proposing scale."
         ctaLabel="Send a Mining RFQ"
         ctaTo="/request-a-quote?industry=Mining"
+        contactTo="/contact?topic=mining"
       />
     </>
   );

@@ -21,7 +21,7 @@ export function ProjectsReferencesPage() {
               Request a Quote
               <ArrowRight size={16} />
             </Link>
-            <Link to="/contact" className="btn btn-secondary-dark">
+            <Link to="/contact?topic=commercial" className="btn btn-secondary-dark">
               Talk to Our Team
             </Link>
           </div>

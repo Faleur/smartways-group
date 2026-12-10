@@ -229,7 +229,7 @@ export function HomePage() {
               <Link to="/request-a-quote" className="nv-btn">
                 Request a Quote
               </Link>
-              <Link to="/contact" className="nv-btn nv-btn--ghost">
+              <Link to="/contact?topic=commercial" className="nv-btn nv-btn--ghost">
                 Talk to Our Team
               </Link>
             </div>

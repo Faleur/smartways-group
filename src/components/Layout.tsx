@@ -4,6 +4,7 @@ import { NvHeader } from './NvHeader';
 import { OFFICES } from '../data/siteContent';
 import { NvModal } from './NvModal';
 import { AfricaBand } from './AfricaBand';
+import { apiEnabled, meta, subscribeNewsletter } from '../lib/api';
 
 export function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
@@ -43,6 +44,7 @@ function NewsletterForm() {
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
   const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const close = useCallback(() => setOpen(false), []);
   const mailto = `mailto:${NEWSLETTER_MAILBOX}?subject=${encodeURIComponent('Newsletter')}&body=${encodeURIComponent(email)}`;
 
@@ -50,9 +52,12 @@ function NewsletterForm() {
     <>
       <form
         className="sw-news"
-        onSubmit={(e: FormEvent) => {
+        onSubmit={async (e: FormEvent) => {
           e.preventDefault();
-          setOpen(true);
+          if (!apiEnabled('newsletter')) return setOpen(true);
+          setStatus('sending');
+          const r = await subscribeNewsletter({ meta: meta('newsletter'), email, consent });
+          setStatus(r.ok ? 'done' : 'error');
         }}
       >
         <label className="sw-visually-hidden" htmlFor="sw-news-email">
@@ -73,9 +78,10 @@ function NewsletterForm() {
             I agree to receive emails and to have this activity tracked to improve my experience.
           </span>
         </label>
-        <button type="submit" className="nv-btn sw-news-submit">
-          Subscribe
+        <button type="submit" className="nv-btn sw-news-submit" disabled={status === 'sending' || status === 'done'}>
+          {status === 'done' ? 'Subscribed, thank you' : status === 'sending' ? 'Sending…' : 'Subscribe'}
         </button>
+        {status === 'error' && <p className="sw-form-error" role="alert">Subscription failed, please try again.</p>}
       </form>
       <NvModal
         open={open}

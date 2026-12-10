@@ -129,7 +129,6 @@ export function SpotlightHero() {
               aria-hidden={i !== index}
               inert={i !== index ? true : undefined}
             >
-              {sl.eyebrow && <p className="sw-hero-eyebrow">{brand(sl.eyebrow)}</p>}
               {i === index ? (
                 <h1 className="sw-hero-title">{brand(sl.title)}</h1>
               ) : (
