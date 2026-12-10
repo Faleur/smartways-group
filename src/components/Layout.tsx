@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { NvHeader } from './NvHeader';
 import { NvModal } from './NvModal';
 import { AfricaBand } from './AfricaBand';
+import { Globe2, Mail, MapPin, Phone } from 'lucide-react';
+import { CONTACT_DETAILS, OFFICES } from '../data/siteContent';
 import { apiEnabled, meta, subscribeNewsletter } from '../lib/api';
 
 export function ScrollToTop() {
@@ -128,6 +130,57 @@ export function Footer() {
             {BRANCHES.map((b) => (
               <li key={b.label}>
                 <Link to={b.to} className="notranslate" translate="no">{b.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="sw-footer-col sw-footer-contact">
+          <h2 className="sw-footer-head">Contact</h2>
+          <p className="sw-fc-lead">Let&rsquo;s start with one operational requirement.</p>
+          <p className="sw-footer-text">
+            Share your RFQ, technical requirement, project scope or recurring supply challenge.{' '}
+            <span className="notranslate" translate="no">SmartWays</span> will structure the qualification, sourcing
+            and delivery pathway.
+          </p>
+          <Link to="/request-a-quote" className="sw-fc-btn">
+            Send an RFQ
+          </Link>
+          <ul className="sw-fc-list">
+            <li>
+              <Mail size={18} aria-hidden="true" />
+              <span className="sw-fc-values">
+                {CONTACT_DETAILS.emails.map((e) => (
+                  <a key={e} href={`mailto:${e}`}>{e}</a>
+                ))}
+              </span>
+            </li>
+            <li>
+              <Phone size={18} aria-hidden="true" />
+              <span className="sw-fc-values">
+                {[...CONTACT_DETAILS.phonesDrc, ...CONTACT_DETAILS.phonesZa].map((p) => (
+                  <a key={p} href={`tel:${p.replace(/\s/g, '')}`}>{p}</a>
+                ))}
+              </span>
+            </li>
+            <li>
+              <Globe2 size={18} aria-hidden="true" />
+              <span className="sw-fc-values">
+                <a href={`https://${CONTACT_DETAILS.website}`} target="_blank" rel="noopener noreferrer">
+                  {CONTACT_DETAILS.website}
+                </a>
+              </span>
+            </li>
+          </ul>
+          <p className="sw-fc-badge">Our footprint</p>
+          <ul className="sw-fc-places">
+            {OFFICES.map((o) => (
+              <li key={o.title}>
+                <MapPin size={18} aria-hidden="true" />
+                <span>
+                  <strong>{o.title}</strong>
+                  <span>{o.lines ? o.lines[0] : o.role}</span>
+                </span>
               </li>
             ))}
           </ul>

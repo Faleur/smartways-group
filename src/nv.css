@@ -935,32 +935,22 @@ font[style] { background: none !important; box-shadow: none !important; }
   .sw-hero-step { padding: 8px 0; }
 }
 
-/* ===== Footer contact band (SmartWays contact card) ===== */
-.sw-footer-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); }
-.sw-africa-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 56px; padding-top: 64px; padding-bottom: 64px; }
-.sw-africa-title { text-transform: uppercase; letter-spacing: -.01em; font: 800 36px/42px var(--nv-font) !important; max-width: 640px; }
-.sw-africa-text { max-width: 640px; }
-.sw-africa .sw-africa-link { background: #fff; color: var(--sw-red); border-color: #fff; border-radius: 999px; padding: 0 20px; text-transform: uppercase; letter-spacing: .02em; font-weight: 800; }
-.sw-africa .sw-africa-link:hover { background: transparent; color: #fff; }
-.sw-africa-contacts { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
-.sw-africa-contacts li { display: flex; gap: 12px; align-items: flex-start; }
-.sw-africa-contacts svg { flex: none; margin-top: 3px; }
-.sw-africa-values { display: flex; flex-wrap: wrap; column-gap: 0; row-gap: 2px; font: 400 17px/26px var(--nv-font); }
-.sw-africa-values a { color: #fff !important; text-decoration: none; white-space: nowrap; }
-.sw-africa-values a:not(:last-child)::after { content: '|'; margin: 0 10px; opacity: .7; }
-.sw-africa-values a:hover { text-decoration: underline; }
-.sw-africa-badge { display: inline-block; margin: 0 0 22px; padding: 8px 18px; background: #2a2a2a; color: #fff; border-radius: 14px 14px 14px 0; font: 800 15px/18px var(--nv-font); text-transform: uppercase; letter-spacing: .04em; }
-.sw-africa-places { gap: 22px; }
-.sw-africa-place { padding: 0; border: 0; gap: 12px; }
-.sw-africa-place svg { margin-top: 4px; }
-.sw-africa-place strong { font: 800 24px/30px var(--nv-font); }
-.sw-africa-place > span { font: 400 17px/26px var(--nv-font); }
-@media (max-width: 1100px) { .sw-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sw-footer-brand { grid-column: 1 / -1; } }
-@media (max-width: 1023px) { .sw-africa-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
-@media (max-width: 767px) {
-  .sw-footer-grid { grid-template-columns: minmax(0, 1fr); }
-  .sw-africa-title { font-size: 26px !important; line-height: 32px !important; }
-  .sw-africa-values { font-size: 15.5px; }
-  .sw-africa-values a { white-space: normal; }
-  .sw-africa-place strong { font-size: 20px; line-height: 26px; }
-}
+/* ===== Footer contact column (SmartWays contact card) ===== */
+.sw-footer-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1fr); }
+.sw-fc-lead { font: 700 17px/24px var(--nv-font); color: #000; margin: 0 0 8px; text-transform: uppercase; }
+.sw-fc-btn { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; margin: 4px 0 22px; border-radius: 999px; background: var(--sw-red); color: #fff !important; font: 700 13px/13px var(--nv-font); letter-spacing: .03em; text-transform: uppercase; text-decoration: none; }
+.sw-fc-btn:hover { background: #c9302b; }
+.sw-fc-list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 12px; }
+.sw-fc-list li { display: flex; gap: 10px; align-items: flex-start; }
+.sw-fc-list svg { flex: none; margin-top: 4px; color: var(--sw-red); }
+.sw-fc-values { display: flex; flex-direction: column; font: 400 15px/24px var(--nv-font); min-width: 0; }
+.sw-fc-values a { color: #1a1a1a !important; text-decoration: none; overflow-wrap: anywhere; }
+.sw-fc-values a:hover { color: var(--sw-red) !important; text-decoration: underline; }
+.sw-fc-badge { display: inline-block; margin: 0 0 16px; padding: 7px 14px; background: #2a2a2a; color: #fff; border-radius: 12px 12px 12px 0; font: 800 13px/16px var(--nv-font); text-transform: uppercase; letter-spacing: .05em; }
+.sw-fc-places { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.sw-fc-places li { display: flex; gap: 10px; align-items: flex-start; }
+.sw-fc-places svg { flex: none; margin-top: 3px; color: var(--sw-red); }
+.sw-fc-places strong { display: block; font: 700 16px/22px var(--nv-font); color: #000; }
+.sw-fc-places span span { display: block; font: 400 14.5px/22px var(--nv-font); color: #444; }
+@media (max-width: 1100px) { .sw-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .sw-footer-grid { grid-template-columns: minmax(0, 1fr); } }
