@@ -1,0 +1,165 @@
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { NvHeader } from './NvHeader';
+import { OFFICES } from '../data/siteContent';
+import { NvModal } from './NvModal';
+
+export function ScrollToTop() {
+  const { pathname, search, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const t = window.setTimeout(() => {
+        const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (el) {
+          const offset = (document.querySelector('.nv-header') as HTMLElement | null)?.offsetHeight ?? 0;
+          window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset - 16, behavior: 'smooth' });
+        } else window.scrollTo(0, 0);
+      }, 60);
+      return () => window.clearTimeout(t);
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, search, hash]);
+  return null;
+}
+
+export function Header() {
+  return <NvHeader />;
+}
+
+/* Footer in English: description = docx positioning statement, "Capabilities" = docx business units,
+   office details as supplied by SmartWays, newsletter lines translated from the SmartWays footer. */
+const BRANCHES: { label: string; to: string }[] = [
+  { label: 'SmartServe', to: '/capabilities#smartserve' },
+  { label: 'SmartLogistics', to: '/capabilities#smartlogistics' },
+  { label: 'SmartConstruct', to: '/capabilities#smartconstruct' },
+  { label: 'SmartEnergy', to: '/capabilities#smartenergy' },
+  { label: 'DigitalWay', to: '/capabilities#digitalway' },
+];
+
+const NEWSLETTER_MAILBOX = 'contact@smartwayscongo.com';
+
+function NewsletterForm() {
+  const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  const mailto = `mailto:${NEWSLETTER_MAILBOX}?subject=${encodeURIComponent('Newsletter')}&body=${encodeURIComponent(email)}`;
+
+  return (
+    <>
+      <form
+        className="sw-news"
+        onSubmit={(e: FormEvent) => {
+          e.preventDefault();
+          setOpen(true);
+        }}
+      >
+        <label className="sw-visually-hidden" htmlFor="sw-news-email">
+          Business email
+        </label>
+        <input
+          id="sw-news-email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="Business email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <label className="sw-news-consent">
+          <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+          <span>
+            I agree to receive emails and to have this activity tracked to improve my experience.
+          </span>
+        </label>
+        <button type="submit" className="nv-btn sw-news-submit">
+          Subscribe
+        </button>
+      </form>
+      <NvModal
+        open={open}
+        title="Newsletter"
+        onClose={close}
+        actions={
+          <>
+            <a className="nv-btn" href={mailto} onClick={close}>
+              Subscribe
+            </a>
+          </>
+        }
+      >
+        <p>Subscribe to our newsletter to receive our latest news.</p>
+        <dl className="nv-modal-summary">
+          <dt>Business email</dt>
+          <dd>{email}</dd>
+          <dt>Newsletter</dt>
+          <dd>{NEWSLETTER_MAILBOX}</dd>
+        </dl>
+      </NvModal>
+    </>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="sw-footer">
+      <div className="sw-footer-grid">
+        <div className="sw-footer-col sw-footer-brand">
+          <Link to="/" className="sw-footer-logo" aria-label="SmartWays Group, home">
+            <img src="/images/logo-smartways.png" alt="SmartWays Group" width={210} height={38} />
+          </Link>
+          <h2 className="sw-footer-head">SmartWays Group</h2>
+          <p className="sw-footer-text">
+            We source, supply, deliver and support the equipment, materials and operational solutions that keep
+            industrial activities moving across the Democratic Republic of Congo.
+          </p>
+        </div>
+
+        <div className="sw-footer-col">
+          <h2 className="sw-footer-head">Capabilities</h2>
+          <ul className="sw-footer-list">
+            {BRANCHES.map((b) => (
+              <li key={b.label}>
+                <Link to={b.to}>{b.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="sw-footer-col">
+          <h2 className="sw-footer-head">Our Offices</h2>
+          {OFFICES.map((o) => (
+            <address key={o.title} className="sw-office">
+              <strong className="sw-office-title">{o.title}</strong>
+              <span className="sw-office-lines">
+                {o.lines.map((l) => (
+                  <span key={l}>{l}</span>
+                ))}
+              </span>
+              {o.phones && (
+                <span className="sw-office-phones">
+                  {o.phones.map((ph) => (
+                    <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`}>
+                      {ph}
+                    </a>
+                  ))}
+                </span>
+              )}
+            </address>
+          ))}
+        </div>
+
+        <div className="sw-footer-col">
+          <h2 className="sw-footer-head">Newsletter</h2>
+          <p className="sw-footer-text">Subscribe to our newsletter to receive our latest news.</p>
+          <NewsletterForm />
+        </div>
+      </div>
+
+      <div className="sw-footer-legal">
+        <span>&copy; {new Date().getFullYear()} SmartWays Group</span>
+        <span>Global sourcing. Local execution. Reliable delivery.</span>
+      </div>
+    </footer>
+  );
+}
