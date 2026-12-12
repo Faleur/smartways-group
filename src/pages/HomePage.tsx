@@ -39,10 +39,9 @@ const EXEC_IMG: Record<string, string> = {
   DELIVER: IMG.E05.src,
   SUPPORT: IMG.E06.src,
 };
-/* Telecommunications (F02) has no photo yet: the plan asks for one to be supplied. */
 const INDUSTRY_IMG: Record<string, string> = {
   mining: IMG.F01.src,
-  telecommunications: IMG.F01.src,
+  telecommunications: IMG.F02.src,
   manufacturing: IMG.F03.src,
   'energy-oil-gas': IMG.F04.src,
   'construction-infrastructure': IMG.F05.src,
