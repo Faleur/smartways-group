@@ -1,6 +1,8 @@
+import { brand } from './Brand';
+import { altOf } from '../data/images';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 /* Topic section modelled on the nvidia.com homepage: title + arrows,
    intro paragraph with a "Quick links" expander, horizontal card carousel and a progress bar. */
@@ -41,36 +43,53 @@ export function NvTopic({ id, title, intro, links, cards, tone = 'light' }: Prop
     return () => window.removeEventListener('resize', measure);
   }, []);
 
-  const page = (dir: 1 | -1) => {
+  /* No arrows: the track scrolls by touch, trackpad, mouse drag, or a click on the progress bar. */
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || !track.current) return;
+    drag.current = { x: e.clientX, left: track.current.scrollLeft, moved: false };
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    const el = track.current;
+    if (!d || !el) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 5) d.moved = true;
+    if (d.moved) {
+      el.scrollLeft = d.left - dx;
+      el.classList.add('is-dragging');
+    }
+  };
+  const endDrag = () => {
+    track.current?.classList.remove('is-dragging');
+    window.setTimeout(() => (drag.current = null), 0);
+  };
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (drag.current?.moved) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+  const seek = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = track.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>('.nv-card');
-    const step = card ? card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || '0') : el.clientWidth;
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    const r = e.currentTarget.getBoundingClientRect();
+    const ratio = (e.clientX - r.left) / r.width;
+    el.scrollTo({ left: ratio * el.scrollWidth - el.clientWidth / 2, behavior: 'smooth' });
   };
 
-  const atStart = progress.start <= 0.001;
-  const atEnd = progress.start + progress.size >= 0.999;
 
   return (
     <section className={`nv-topic nv-topic--${tone}`} id={id} aria-labelledby={`${id}-title`}>
       <div className="nv-topic-head">
         <h2 className="nv-topic-title" id={`${id}-title`}>
-          {title}
+          {brand(title)}
         </h2>
-        <div className="nv-topic-arrows">
-          <button type="button" className="nv-arrow" onClick={() => page(-1)} disabled={atStart} aria-label="Previous">
-            <ChevronLeft size={16} strokeWidth={2.5} />
-          </button>
-          <button type="button" className="nv-arrow" onClick={() => page(1)} disabled={atEnd} aria-label="Next">
-            <ChevronRight size={16} strokeWidth={2.5} />
-          </button>
-        </div>
       </div>
 
       <div className="nv-topic-body">
         <div className="nv-topic-intro">
-          <div className="nv-topic-text">{intro}</div>
+          <div className="nv-topic-text">{typeof intro === 'string' ? brand(intro) : intro}</div>
           {links && links.length > 0 && (
             <ul className="nv-quick-list">
               {links.map((l) => (
@@ -82,16 +101,26 @@ export function NvTopic({ id, title, intro, links, cards, tone = 'light' }: Prop
           )}
         </div>
 
-        <div className="nv-topic-track" ref={track} onScroll={measure}>
+        <div
+          className="nv-topic-track"
+          ref={track}
+          onScroll={measure}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerLeave={endDrag}
+          onClickCapture={onClickCapture}
+          onDragStart={(e) => e.preventDefault()}
+        >
           {cards.map((c) => (
             <Link key={c.key} to={c.to} className="nv-card">
               <span className="nv-card-media">
-                <img src={c.image} alt="" loading="lazy" />
+                <img src={c.image} alt={altOf(c.image)} loading="lazy" />
               </span>
               <span className="nv-card-body">
-                {c.kicker && <span className="nv-card-kicker">{c.kicker}</span>}
-                <span className="nv-card-title">{c.title}</span>
-                <span className="nv-card-text">{c.text}</span>
+                {c.kicker && <span className="nv-card-kicker">{brand(c.kicker)}</span>}
+                <span className="nv-card-title">{brand(c.title)}</span>
+                <span className="nv-card-text">{brand(c.text)}</span>
                 {c.linkLabel && <span className="nv-card-link">{c.linkLabel}</span>}
               </span>
             </Link>
@@ -99,7 +128,7 @@ export function NvTopic({ id, title, intro, links, cards, tone = 'light' }: Prop
         </div>
       </div>
 
-      <div className="nv-topic-progress" aria-hidden="true">
+      <div className="nv-topic-progress" aria-hidden="true" onClick={seek}>
         <span style={{ left: `${progress.start * 100}%`, width: `${progress.size * 100}%` }} />
       </div>
     </section>

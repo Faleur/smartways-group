@@ -1,3 +1,4 @@
+import { IMG } from './images';
 export interface SupplyCategory {
   id: string;
   code: string;
@@ -36,6 +37,7 @@ export interface CapabilityUnit {
   fullDescription: string;
   deliverables: string[];
   governanceNote?: string;
+  image: string;
 }
 
 export interface MiningPlatform {
@@ -73,7 +75,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Pumps & Water',
     scope: 'Dewatering, transfer, slurry and process pumps; controls and spares.',
     ctaLabel: 'Explore',
-    image: '/images/cat-pumps-valves.jpg',
+    image: IMG.B05.src,
     highlights: ['Submersible & surface dewatering', 'Slurry & chemical transfer pumps', 'Pump controls, seals & wet-end spares'],
     typicalApplications: 'Pit dewatering, process water transfer, booster stations, camp water supply.',
   },
@@ -83,7 +85,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Valves, Pipes & Hoses',
     scope: 'Valves, HDPE, fittings, couplings, discharge and hydraulic hose.',
     ctaLabel: 'Explore',
-    image: '/images/cat-pumps-valves.jpg',
+    image: IMG.B06.src,
     highlights: ['Knife-gate, butterfly, ball & check valves', 'HDPE pipework, flanges & mechanical couplings', 'Lay-flat discharge & high-pressure hydraulic hose'],
     typicalApplications: 'Slurry lines, dewatering headers, plant piping tie-ins, mobile equipment hydraulics.',
   },
@@ -93,7 +95,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'MRO & Rotating Equipment',
     scope: 'Bearings, seals, couplings, belts, chains, gearboxes and spares.',
     ctaLabel: 'Explore',
-    image: '/images/hero-industrial.jpg',
+    image: IMG.B01.src,
     highlights: ['Industrial bearings & housings', 'V-belts, drive chains & shaft couplings', 'Mechanical seals, gearboxes & drive spares'],
     typicalApplications: 'Conveyors, crushers, mills, fans, processing lines and planned shutdown MRO.',
   },
@@ -103,7 +105,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Electrical & Power',
     scope: 'Motors, drives, cables, distribution, UPS, industrial lighting and controls.',
     ctaLabel: 'Explore',
-    image: '/images/cat-electrical-energy.jpg',
+    image: IMG.B11.src,
     highlights: ['LV/MV motors, VFDs & soft starters', 'Armoured power & instrumentation cables', 'Switchgear, UPS, high-bay & flood lighting'],
     typicalApplications: 'Plant motor control, substation continuity, camp & perimeter illumination.',
   },
@@ -113,7 +115,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'PPE, HSE & Environmental',
     scope: 'Head-to-toe protection, LOTO, fire, gas, spill and environmental control.',
     ctaLabel: 'Explore',
-    image: '/images/cat-ppe-lifting.jpg',
+    image: IMG.B08.src,
     highlights: ['Head-to-toe compliant PPE & workwear', 'Lockout/Tagout (LOTO) stations & padlocks', 'Fire suppression, gas detection & spill kits'],
     typicalApplications: 'Site mobilization, hazardous area compliance, environmental containment.',
   },
@@ -123,7 +125,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Workshop & Tools',
     scope: 'Hand, torque and power tools, welding, abrasives and workshop consumables.',
     ctaLabel: 'Explore',
-    image: '/images/cat-ppe-lifting.jpg',
+    image: IMG.B09.src,
     highlights: ['Calibrated torque & heavy-duty hand tools', 'Industrial welding machines & consumables', 'Cutting discs, abrasives & workshop benches'],
     typicalApplications: 'Mobile maintenance bays, fabrication shops, shutdown tool cribs.',
   },
@@ -133,7 +135,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Lifting & Material Handling',
     scope: 'Slings, shackles, hoists, jacks, platforms and handling equipment.',
     ctaLabel: 'Explore',
-    image: '/images/cat-ppe-lifting.jpg',
+    image: IMG.B10.src,
     highlights: ['Certified wire-rope & webbing slings', 'Chain blocks, lever hoists & shackles', 'Hydraulic jacks, pallet trucks & work platforms'],
     typicalApplications: 'Rigging operations, heavy component change-outs, warehouse handling.',
   },
@@ -143,7 +145,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Fleet, Tyres & Mobile Equipment',
     scope: 'Service kits, tyres, batteries and selected vehicle or equipment support items.',
     ctaLabel: 'Explore',
-    image: '/images/logistics-execution.jpg',
+    image: IMG.B03.src,
     highlights: ['Light & heavy fleet service kits', 'Commercial, industrial & OTR tyres', 'Heavy-duty starting batteries & accessories'],
     typicalApplications: 'Site transport fleets, utility vehicles, support machinery uptime.',
   },
@@ -153,7 +155,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Filtration & Lubrication',
     scope: 'Filters, breathers, oils, greases and fluid-transfer equipment.',
     ctaLabel: 'Explore',
-    image: '/images/cat-pumps-valves.jpg',
+    image: IMG.B07.src,
     highlights: ['Air, fuel, oil & hydraulic filtration', 'Desiccant breathers & contamination control', 'Grease pumps, meters & fluid transfer reels'],
     typicalApplications: 'Preventive maintenance intervals, lube bays, hydraulic circuit protection.',
   },
@@ -163,7 +165,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Industrial & Site Supplies',
     scope: 'Fasteners, chemicals, storage, identification, janitorial and site essentials.',
     ctaLabel: 'Explore',
-    image: '/images/logistics-execution.jpg',
+    image: IMG.B04.src,
     highlights: ['High-tensile fasteners & structural hardware', 'Storage racking, bins & site signage', 'Industrial cleaning, chemicals & camp essentials'],
     typicalApplications: 'Day-to-day warehouse replenishment, remote site operations, facility upkeep.',
   },
@@ -173,7 +175,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Energy Solutions',
     scope: 'Solar, backup power, batteries, inverters and selected electrical infrastructure.',
     ctaLabel: 'Explore',
-    image: '/images/cat-electrical-energy.jpg',
+    image: IMG.B12.src,
     highlights: ['Solar PV & hybrid inverter packages', 'Industrial battery storage & backup racks', 'Selected electrical balance-of-plant equipment'],
     typicalApplications: 'Off-grid telecom/site power, office & camp hybridisation, critical load backup.',
   },
@@ -183,7 +185,7 @@ export const SUPPLY_CATEGORIES: SupplyCategory[] = [
     title: 'Specialist Sourcing',
     scope: 'Hard-to-source and multi-brand requirements coordinated through qualified sources.',
     ctaLabel: 'Send RFQ',
-    image: '/images/hero-industrial.jpg',
+    image: IMG.B02.src,
     highlights: ['Multi-brand OEM & aftermarket consolidation', 'Obsolete or hard-to-find part verification', 'Cross-border documentation & export readiness'],
     typicalApplications: 'Urgent breakdowns, multi-line BOMs, custom technical procurement.',
   },
@@ -327,6 +329,7 @@ export const INDUSTRIES: IndustrySector[] = [
 export const CAPABILITIES: CapabilityUnit[] = [
   {
     id: 'smartserve',
+    image: IMG.G01.src,
     name: 'SmartServe',
     role: 'Capability',
     tagline: 'Industrial Supply, MRO, PPE/HSE & Site Support',
@@ -341,6 +344,7 @@ export const CAPABILITIES: CapabilityUnit[] = [
   },
   {
     id: 'smartlogistics',
+    image: IMG.G02.src,
     name: 'SmartLogistics',
     role: 'Capability',
     tagline: 'Procurement Coordination, Logistics & Distribution',
@@ -355,6 +359,7 @@ export const CAPABILITIES: CapabilityUnit[] = [
   },
   {
     id: 'smartconstruct',
+    image: IMG.G03.src,
     name: 'SmartConstruct',
     role: 'Capability',
     tagline: 'Fit-out, Technical Works, Construction & Maintenance',
@@ -370,6 +375,7 @@ export const CAPABILITIES: CapabilityUnit[] = [
   },
   {
     id: 'smartenergy',
+    image: IMG.G04.src,
     name: 'SmartEnergy',
     role: 'Capability',
     tagline: 'Power, Electrical & Renewable Energy Solutions',
@@ -385,6 +391,7 @@ export const CAPABILITIES: CapabilityUnit[] = [
   },
   {
     id: 'digitalway',
+    image: IMG.G05.src,
     name: 'DigitalWay',
     role: 'Capability',
     tagline: 'Digital, Field Activation & Operational Enablement',
@@ -460,7 +467,7 @@ export const SOURCING_HUBS: SourcingHub[] = [
   {
     id: 'drc',
     name: 'DRC Client Interface',
-    region: 'Kinshasa HQ & Key DRC Corridors',
+    region: 'Kinshasa HQ, Lubumbashi & Lualaba',
     role: 'Requirement capture, client coordination, compliance workflow, documentation, delivery follow-up and local execution.',
     type: 'execution',
     coordinates: { x: 52, y: 58 },
@@ -519,6 +526,16 @@ export const CONTACT_ROUTES = [
     purpose: 'RFQs, BOMs, technical datasheets, supplier qualifications and urgent spares.',
   },
   {
+    label: 'Sales enquiries',
+    email: 'sales@smartwayscongo.com',
+    purpose: 'Quotations, orders, product availability and account follow-up.',
+  },
+  {
+    label: 'Direct contact: Nathalie Kalakonga',
+    email: 'nathalie.kalakonga@smartwayscongo.com',
+    purpose: 'Direct line for clients and partners.',
+  },
+  {
     label: 'Commercial enquiries',
     email: 'commercial@smartwayscongo.com',
     purpose: 'Framework agreements, multi-site supply programmes and industry partnerships.',
@@ -535,16 +552,31 @@ export const CONTACT_ROUTES = [
   },
 ];
 
-/* Office details as supplied by SmartWays (not in the docx). */
-export const OFFICES: { title: string; lines: string[]; phones?: string[] }[] = [
+/* Contact details and footprint as supplied by SmartWays (contact card, 2026). */
+export const CONTACT_DETAILS = {
+  emails: ['procurement@smartwayscongo.com', 'sales@smartwayscongo.com', 'nathalie.kalakonga@smartwayscongo.com'],
+  phonesDrc: ['+243 858 728 940', '+243 962 969 204'],
+  phonesZa: ['+27 69 207 0262', '+27 73 457 8787'],
+  website: 'www.smartwayscongo.com',
+};
+
+export type Office = { title: string; place: string; role: string; lines?: string[]; phones?: string[] };
+
+export const OFFICES: Office[] = [
   {
-    title: 'Head Office, Kinshasa',
-    lines: ['COTEX Concession No. 63,', 'Colonel Mondjiba Avenue,', 'Kinshasa. Ref. ShowBuzz.'],
-    phones: ['+243 858 728 940', '+243 814 131 412'],
+    title: 'Kinshasa, head office',
+    place: 'Kinshasa',
+    role: 'Head office',
+    lines: ['Concession COTEX, 63 Avenue Colonel Mondjiba', 'Kinshasa, DR Congo'],
+    phones: CONTACT_DETAILS.phonesDrc,
   },
+  { title: 'Katanga, Lubumbashi', place: 'Lubumbashi', role: 'Regional operating office' },
+  { title: 'Lualaba', place: 'Lualaba', role: 'Regional operating office' },
   {
-    title: 'Office, Lubumbashi',
-    lines: ['Lubumbashi Municipality,', 'Golf District.', 'Registered Office Lubumbashi'],
+    title: 'Southern Africa desk, Johannesburg',
+    place: 'Johannesburg',
+    role: 'Supplier engagement, verification, site visits and expediting',
+    phones: CONTACT_DETAILS.phonesZa,
   },
 ];
 

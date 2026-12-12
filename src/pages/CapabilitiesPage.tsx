@@ -1,3 +1,5 @@
+import { brand } from '../components/Brand';
+import { IMG, altOf } from '../data/images';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { CAPABILITIES } from '../data/siteContent';
@@ -8,10 +10,10 @@ export function CapabilitiesPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/logistics-execution.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P03.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             Capabilities
           </div>
           <h1>One Group. Coordinated Delivery.</h1>
@@ -39,16 +41,18 @@ export function CapabilitiesPage() {
               <article
                 id={unit.id}
                 key={unit.id}
-                className="surface-card"
-                style={{ padding: 32, scrollMarginTop: 110, borderLeft: '4px solid var(--brand-red)' }}
+                className="surface-card capability-row"
+                style={{ scrollMarginTop: 110 }}
               >
+                <img className="capability-row-media" src={unit.image} alt={altOf(unit.image)} loading="lazy" />
+                <div className="capability-row-body">
                 <span className="tag-pill" style={{ alignSelf: 'flex-start' }}>
                   {unit.role}
                 </span>
-                <h2 style={{ fontSize: 32, fontWeight: 700, marginBottom: 6 }}>{unit.name}</h2>
+                <h2 className="notranslate" translate="no" style={{ fontSize: 32, fontWeight: 700, marginBottom: 6 }}>{unit.name}</h2>
                 <p style={{ fontSize: 16, fontWeight: 600, color: 'var(--brand-red)', marginBottom: 14 }}>{unit.tagline}</p>
                 <p style={{ fontSize: 15.5, color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: 900 }}>
-                  {unit.fullDescription}
+                  {brand(unit.fullDescription)}
                 </p>
                 <div style={{ marginTop: 18 }}>
                   <Link
@@ -58,6 +62,7 @@ export function CapabilitiesPage() {
                     Request a Quote
                     <ArrowRight size={14} />
                   </Link>
+                </div>
                 </div>
               </article>
             ))}

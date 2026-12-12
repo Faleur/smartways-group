@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { IMG } from '../data/images';
 import { ArrowRight } from 'lucide-react';
 import { ConversionBanner } from '../components/ConversionBanner';
 
@@ -8,10 +9,10 @@ export function ProjectsReferencesPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/logistics-execution.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P05.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             Projects &amp; References
           </div>
           <h1>TRUSTED ACROSS MINING, INDUSTRY, FMCG, ENERGY, TELECOM AND SERVICES</h1>
@@ -21,7 +22,7 @@ export function ProjectsReferencesPage() {
               Request a Quote
               <ArrowRight size={16} />
             </Link>
-            <Link to="/contact" className="btn btn-secondary-dark">
+            <Link to="/contact?topic=commercial" className="btn btn-secondary-dark">
               Talk to Our Team
             </Link>
           </div>

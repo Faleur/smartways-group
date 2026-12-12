@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { IMG, altOf } from '../data/images';
 import { ArrowRight, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { SUPPLY_CATEGORIES, SUPPLY_MODELS } from '../data/siteContent';
 import { ConversionBanner } from '../components/ConversionBanner';
@@ -19,10 +20,10 @@ export function ProductsSupplyPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/cat-pumps-valves.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P01.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             Products &amp; Supply
           </div>
           <h1>Industrial Procurement &amp; Supply</h1>
@@ -88,7 +89,7 @@ export function ProductsSupplyPage() {
                 style={{ scrollMarginTop: 90 }}
               >
                 <div className="category-card-media">
-                  <img src={cat.image} alt={cat.title} loading="lazy" />
+                  <img src={cat.image} alt={altOf(cat.image) || cat.title} loading="lazy" />
                 </div>
                 <div className="category-card-body">
                   <h3>{cat.title}</h3>

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NvHeader } from './NvHeader';
-import { OFFICES } from '../data/siteContent';
 import { NvModal } from './NvModal';
-import { submitToHubSpot, type SendStatus } from '../lib/hubspot';
+import { AfricaBand } from './AfricaBand';
+import { Globe2, Mail, MapPin, Phone } from 'lucide-react';
+import { CONTACT_DETAILS, OFFICES } from '../data/siteContent';
+import { apiEnabled, meta, subscribeNewsletter } from '../lib/api';
 
 export function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
@@ -38,41 +40,25 @@ const BRANCHES: { label: string; to: string }[] = [
 ];
 
 const NEWSLETTER_MAILBOX = 'contact@smartwayscongo.com';
-const NEWSLETTER_CONSENT = 'I agree to receive emails and to have this activity tracked to improve my experience.';
 
 function NewsletterForm() {
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState<SendStatus>('idle');
-  const close = useCallback(() => {
-    setOpen(false);
-    if (status === 'sent') {
-      setEmail('');
-      setConsent(false);
-      setStatus('idle');
-    }
-  }, [status]);
-  const send = async () => {
-    setStatus('sending');
-    try {
-      await submitToHubSpot('newsletter', { email }, NEWSLETTER_CONSENT);
-      setStatus('sent');
-    } catch (err) {
-      console.error(err);
-      setStatus('error');
-    }
-  };
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const close = useCallback(() => setOpen(false), []);
   const mailto = `mailto:${NEWSLETTER_MAILBOX}?subject=${encodeURIComponent('Newsletter')}&body=${encodeURIComponent(email)}`;
 
   return (
     <>
       <form
         className="sw-news"
-        onSubmit={(e: FormEvent) => {
+        onSubmit={async (e: FormEvent) => {
           e.preventDefault();
-          setStatus('idle');
-          setOpen(true);
+          if (!apiEnabled('newsletter')) return setOpen(true);
+          setStatus('sending');
+          const r = await subscribeNewsletter({ meta: meta('newsletter'), email, consent });
+          setStatus(r.ok ? 'done' : 'error');
         }}
       >
         <label className="sw-visually-hidden" htmlFor="sw-news-email">
@@ -90,43 +76,32 @@ function NewsletterForm() {
         <label className="sw-news-consent">
           <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
           <span>
-            {NEWSLETTER_CONSENT}
+            I agree to receive emails and to have this activity tracked to improve my experience.
           </span>
         </label>
-        <button type="submit" className="nv-btn sw-news-submit">
-          Subscribe
+        <button type="submit" className="nv-btn sw-news-submit" disabled={status === 'sending' || status === 'done'}>
+          {status === 'done' ? 'Subscribed, thank you' : status === 'sending' ? 'Sending…' : 'Subscribe'}
         </button>
+        {status === 'error' && <p className="sw-form-error" role="alert">Subscription failed, please try again.</p>}
       </form>
       <NvModal
         open={open}
         title="Newsletter"
         onClose={close}
         actions={
-          status === 'sent' ? (
-            <button type="button" className="nv-btn" onClick={close}>
-              Close
-            </button>
-          ) : (
-            <button type="button" className="nv-btn" onClick={send} disabled={status === 'sending'}>
+          <>
+            <a className="nv-btn" href={mailto} onClick={close}>
               Subscribe
-            </button>
-          )
+            </a>
+          </>
         }
       >
-        {status === 'sent' ? (
-          <p className="nv-modal-status" role="status">
-            Your subscription has been sent.
-          </p>
-        ) : status === 'error' ? (
-          <p className="nv-modal-status is-error" role="alert">
-            Your subscription has not been sent. Please email <a href={mailto}>{NEWSLETTER_MAILBOX}</a>
-          </p>
-        ) : (
-          <p>Subscribe to our newsletter to receive our latest news.</p>
-        )}
+        <p>Subscribe to our newsletter to receive our latest news.</p>
         <dl className="nv-modal-summary">
           <dt>Business email</dt>
           <dd>{email}</dd>
+          <dt>Newsletter</dt>
+          <dd>{NEWSLETTER_MAILBOX}</dd>
         </dl>
       </NvModal>
     </>
@@ -136,6 +111,7 @@ function NewsletterForm() {
 export function Footer() {
   return (
     <footer className="sw-footer">
+      <AfricaBand />
       <div className="sw-footer-grid">
         <div className="sw-footer-col sw-footer-brand">
           <Link to="/" className="sw-footer-logo" aria-label="SmartWays Group, home">
@@ -153,33 +129,52 @@ export function Footer() {
           <ul className="sw-footer-list">
             {BRANCHES.map((b) => (
               <li key={b.label}>
-                <Link to={b.to}>{b.label}</Link>
+                <Link to={b.to} className="notranslate" translate="no">{b.label}</Link>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="sw-footer-col">
-          <h2 className="sw-footer-head">Our Offices</h2>
-          {OFFICES.map((o) => (
-            <address key={o.title} className="sw-office">
-              <strong className="sw-office-title">{o.title}</strong>
-              <span className="sw-office-lines">
-                {o.lines.map((l) => (
-                  <span key={l}>{l}</span>
+        <div className="sw-footer-col sw-footer-contact">
+          <h2 className="sw-footer-head">Contact</h2>
+          <ul className="sw-fc-list">
+            <li>
+              <Mail size={18} aria-hidden="true" />
+              <span className="sw-fc-values">
+                {CONTACT_DETAILS.emails.map((e) => (
+                  <a key={e} href={`mailto:${e}`}>{e}</a>
                 ))}
               </span>
-              {o.phones && (
-                <span className="sw-office-phones">
-                  {o.phones.map((ph) => (
-                    <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`}>
-                      {ph}
-                    </a>
-                  ))}
+            </li>
+            <li>
+              <Phone size={18} aria-hidden="true" />
+              <span className="sw-fc-values">
+                {[...CONTACT_DETAILS.phonesDrc, ...CONTACT_DETAILS.phonesZa].map((p) => (
+                  <a key={p} href={`tel:${p.replace(/\s/g, '')}`}>{p}</a>
+                ))}
+              </span>
+            </li>
+            <li>
+              <Globe2 size={18} aria-hidden="true" />
+              <span className="sw-fc-values">
+                <a href={`https://${CONTACT_DETAILS.website}`} target="_blank" rel="noopener noreferrer">
+                  {CONTACT_DETAILS.website}
+                </a>
+              </span>
+            </li>
+          </ul>
+          <p className="sw-fc-badge">Our footprint</p>
+          <ul className="sw-fc-places">
+            {OFFICES.map((o) => (
+              <li key={o.title}>
+                <MapPin size={18} aria-hidden="true" />
+                <span>
+                  <strong>{o.title}</strong>
+                  <span>{o.lines ? o.lines[0] : o.role}</span>
                 </span>
-              )}
-            </address>
-          ))}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="sw-footer-col">

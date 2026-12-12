@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
+import { IMG } from '../data/images';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { BRAND_ARCHITECTURE, CLIENT_GAINS } from '../data/siteContent';
+import { CLIENT_GAINS } from '../data/siteContent';
 import { SourcingMapSection } from '../components/SourcingMapSection';
 import { ConversionBanner } from '../components/ConversionBanner';
 
@@ -9,10 +10,10 @@ export function AboutPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/hero-industrial.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P06.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
             About SmartWays
           </div>
           <h1>A Congolese Platform for Industrial Procurement &amp; Execution</h1>
@@ -45,7 +46,7 @@ export function AboutPage() {
               </p>
             </div>
             <div className="dark-card" style={{ color: '#ffffff', borderLeft: '4px solid var(--brand-red)', padding: 32 }}>
-              <div className="eyebrow" style={{ color: '#ff8a85' }}>
+              <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
                 Brand promise
               </div>
               <h3 style={{ fontSize: 26, fontWeight: 700, marginBottom: 12, lineHeight: 1.2 }}>
@@ -70,32 +71,6 @@ export function AboutPage() {
                 <p>{gain.text}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-surface">
-        <div className="container">
-          <h2 className="section-title">Brand architecture</h2>
-          <div className="data-table-wrap" style={{ marginTop: 24 }}>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Role</th>
-                  <th>Public positioning</th>
-                </tr>
-              </thead>
-              <tbody>
-                {BRAND_ARCHITECTURE.map((row) => (
-                  <tr key={row.name}>
-                    <td>{row.name}</td>
-                    <td data-label="Role">{row.role}</td>
-                    <td data-label="Public positioning">{row.positioning}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </section>

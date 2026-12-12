@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
+import { IMG } from '../data/images';
 import { ArrowRight } from 'lucide-react';
-import { MINING_ENTRY_SOLUTIONS, MINING_PLATFORMS } from '../data/siteContent';
+import { MINING_PLATFORMS } from '../data/siteContent';
 import { ExecutionModelSection } from '../components/ExecutionModelSection';
 import { ConversionBanner } from '../components/ConversionBanner';
 
@@ -9,11 +10,11 @@ export function MiningSolutionsPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="page-hero-bg" style={{ backgroundImage: 'url(/images/mining-hero.jpg)' }} aria-hidden="true" />
+        <div className="page-hero-bg" style={{ backgroundImage: `url(${IMG.P04.src})` }} aria-hidden="true" />
         <div className="page-hero-overlay" aria-hidden="true" />
         <div className="container page-hero-content">
-          <div className="eyebrow" style={{ color: '#ff8a85' }}>
-            SmartWays Mining Solutions
+          <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
+            <span className="notranslate" translate="no">SmartWays Mining Solutions</span>
           </div>
           <h1>Integrated Supply, MRO &amp; Site Support for Mining Operations</h1>
           <p style={{ color: '#f8fafc', fontWeight: 600, marginBottom: 10 }}>
@@ -29,7 +30,7 @@ export function MiningSolutionsPage() {
               Submit an RFQ
               <ArrowRight size={16} />
             </Link>
-            <Link to="/contact" className="btn btn-secondary-dark">
+            <Link to="/contact?topic=mining" className="btn btn-secondary-dark">
               Talk to Our Mining Team
             </Link>
           </div>
@@ -73,32 +74,6 @@ export function MiningSolutionsPage() {
         </div>
       </section>
 
-      <section className="section section-surface">
-        <div className="container">
-          <h2 className="section-title">Three Recommended Entry Solutions</h2>
-          <div className="data-table-wrap" style={{ marginTop: 24 }}>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Entry solution</th>
-                  <th>First engagement</th>
-                  <th>Path to scale</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MINING_ENTRY_SOLUTIONS.map((entry) => (
-                  <tr key={entry.title}>
-                    <td>{entry.title}</td>
-                    <td data-label="First engagement">{entry.firstEngagement}</td>
-                    <td data-label="Path to scale">{entry.pathToScale}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       <ExecutionModelSection />
 
       <ConversionBanner
@@ -107,6 +82,7 @@ export function MiningSolutionsPage() {
         description="Share one site requirement, asset family, recurring stock-out or planned maintenance need. SmartWays will structure the data request, supplier or partner gate, sourcing route and controlled first-supply model before proposing scale."
         ctaLabel="Send a Mining RFQ"
         ctaTo="/request-a-quote?industry=Mining"
+        contactTo="/contact?topic=mining"
       />
     </>
   );

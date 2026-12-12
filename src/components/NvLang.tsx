@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Globe } from 'lucide-react';
 
-/* Site translator (Google Translate), language names in French, styled like the nvidia.com header menus.
+/* Site translator (Google Translate), each language shown in its own name, styled like the nvidia.com header menus.
    The site itself stays in English (docx); the chosen language is kept in the "googtrans" cookie. */
 
 export const LANGUAGES: { code: string; label: string }[] = [
-  { code: 'en', label: 'Anglais' },
+  { code: 'en', label: 'English' },
   { code: 'fr', label: 'Français' },
-  { code: 'pt', label: 'Portugais' },
-  { code: 'es', label: 'Espagnol' },
-  { code: 'sw', label: 'Swahili' },
-  { code: 'ln', label: 'Lingala' },
-  { code: 'zh-CN', label: 'Chinois' },
-  { code: 'ar', label: 'Arabe' },
+  { code: 'pt', label: 'Português' },
+  { code: 'es', label: 'Español' },
+  { code: 'sw', label: 'Kiswahili' },
+  { code: 'ln', label: 'Lingála' },
+  { code: 'zh-CN', label: '中文' },
+  { code: 'ar', label: 'العربية' },
 ];
 
 declare global {
@@ -92,17 +92,17 @@ export function NvLang() {
         className="nv-lang-btn"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`Langue : ${current.label}`}
+        aria-label={`Language: ${current.label}`}
         onClick={() => setOpen((v) => !v)}
       >
         <Globe size={18} strokeWidth={2} aria-hidden="true" />
-        <span className="nv-lang-current">{current.label}</span>
+        <span className="nv-lang-current">{current.code === 'zh-CN' ? 'ZH' : current.code.toUpperCase()}</span>
         <ChevronDown size={14} strokeWidth={2.5} className="nv-chev" aria-hidden="true" />
       </button>
       {open && (
         <div className="nv-lang-panel">
-          <p className="nv-lang-title">Langue</p>
-          <ul role="listbox" aria-label="Langue">
+          <p className="nv-lang-title">Language / Langue</p>
+          <ul role="listbox" aria-label="Language">
             {LANGUAGES.map((l) => (
               <li key={l.code}>
                 <button
