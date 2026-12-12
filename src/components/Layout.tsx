@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { NvHeader } from './NvHeader';
 import { OFFICES } from '../data/siteContent';
 import { NvModal } from './NvModal';
+import { submitToHubSpot, type SendStatus } from '../lib/hubspot';
 
 export function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
@@ -37,12 +38,31 @@ const BRANCHES: { label: string; to: string }[] = [
 ];
 
 const NEWSLETTER_MAILBOX = 'contact@smartwayscongo.com';
+const NEWSLETTER_CONSENT = 'I agree to receive emails and to have this activity tracked to improve my experience.';
 
 function NewsletterForm() {
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
   const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
+  const [status, setStatus] = useState<SendStatus>('idle');
+  const close = useCallback(() => {
+    setOpen(false);
+    if (status === 'sent') {
+      setEmail('');
+      setConsent(false);
+      setStatus('idle');
+    }
+  }, [status]);
+  const send = async () => {
+    setStatus('sending');
+    try {
+      await submitToHubSpot('newsletter', { email }, NEWSLETTER_CONSENT);
+      setStatus('sent');
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+    }
+  };
   const mailto = `mailto:${NEWSLETTER_MAILBOX}?subject=${encodeURIComponent('Newsletter')}&body=${encodeURIComponent(email)}`;
 
   return (
@@ -51,6 +71,7 @@ function NewsletterForm() {
         className="sw-news"
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
+          setStatus('idle');
           setOpen(true);
         }}
       >
@@ -69,7 +90,7 @@ function NewsletterForm() {
         <label className="sw-news-consent">
           <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
           <span>
-            I agree to receive emails and to have this activity tracked to improve my experience.
+            {NEWSLETTER_CONSENT}
           </span>
         </label>
         <button type="submit" className="nv-btn sw-news-submit">
@@ -81,19 +102,31 @@ function NewsletterForm() {
         title="Newsletter"
         onClose={close}
         actions={
-          <>
-            <a className="nv-btn" href={mailto} onClick={close}>
+          status === 'sent' ? (
+            <button type="button" className="nv-btn" onClick={close}>
+              Close
+            </button>
+          ) : (
+            <button type="button" className="nv-btn" onClick={send} disabled={status === 'sending'}>
               Subscribe
-            </a>
-          </>
+            </button>
+          )
         }
       >
-        <p>Subscribe to our newsletter to receive our latest news.</p>
+        {status === 'sent' ? (
+          <p className="nv-modal-status" role="status">
+            Your subscription has been sent.
+          </p>
+        ) : status === 'error' ? (
+          <p className="nv-modal-status is-error" role="alert">
+            Your subscription has not been sent. Please email <a href={mailto}>{NEWSLETTER_MAILBOX}</a>
+          </p>
+        ) : (
+          <p>Subscribe to our newsletter to receive our latest news.</p>
+        )}
         <dl className="nv-modal-summary">
           <dt>Business email</dt>
           <dd>{email}</dd>
-          <dt>Newsletter</dt>
-          <dd>{NEWSLETTER_MAILBOX}</dd>
         </dl>
       </NvModal>
     </>

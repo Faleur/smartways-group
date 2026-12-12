@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } fr
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, FileText, Trash2, UploadCloud } from 'lucide-react';
 import { NvModal } from '../components/NvModal';
+import { submitToHubSpot, type SendStatus } from '../lib/hubspot';
 import { CAPABILITIES, CONTACT_ROUTES, INDUSTRIES, MINING_PLATFORMS, SUPPLY_CATEGORIES } from '../data/siteContent';
 
 /* docx section 12 "Request a Quote & Contact, Conversion Copy": H1, intro, RFQ fields, submit label, contact routing. */
@@ -18,6 +19,20 @@ interface RfqFormState {
   technicalStandard: string;
   comments: string;
 }
+
+const EMPTY_FORM: RfqFormState = {
+  companyName: '',
+  contactName: '',
+  businessEmail: '',
+  industry: '',
+  deliveryLocation: '',
+  category: '',
+  itemDescription: '',
+  quantity: '',
+  requiredDate: '',
+  technicalStandard: '',
+  comments: '',
+};
 
 const CATEGORY_OPTIONS = [
   ...SUPPLY_CATEGORIES.map((c) => c.title),
@@ -37,18 +52,11 @@ export function RequestQuotePage() {
   const [searchParams] = useSearchParams();
   const [files, setFiles] = useState<File[]>([]);
   const [review, setReview] = useState(false);
+  const [status, setStatus] = useState<SendStatus>('idle');
   const [form, setForm] = useState<RfqFormState>({
-    companyName: '',
-    contactName: '',
-    businessEmail: '',
+    ...EMPTY_FORM,
     industry: searchParams.get('industry') || '',
-    deliveryLocation: '',
     category: searchParams.get('category') || '',
-    itemDescription: '',
-    quantity: '',
-    requiredDate: '',
-    technicalStandard: '',
-    comments: '',
   });
 
   useEffect(() => {
@@ -86,9 +94,38 @@ export function RequestQuotePage() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
+    setStatus('idle');
     setReview(true);
   };
-  const closeReview = useCallback(() => setReview(false), []);
+
+  /* Identity goes to HubSpot's own contact properties, the request itself to "message", one labelled line per field. */
+  const send = async () => {
+    setStatus('sending');
+    const [firstname, ...rest] = form.contactName.trim().split(/\s+/);
+    try {
+      await submitToHubSpot('rfq', {
+        email: form.businessEmail,
+        firstname,
+        lastname: rest.join(' '),
+        company: form.companyName,
+        industry: form.industry,
+        message: ['REQUEST A QUOTE', ...summary.slice(3).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join('\n'),
+      });
+      setStatus('sent');
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+    }
+  };
+
+  const closeReview = useCallback(() => {
+    setReview(false);
+    if (status === 'sent') {
+      setForm(EMPTY_FORM);
+      setFiles([]);
+      setStatus('idle');
+    }
+  }, [status]);
 
   return (
     <>
@@ -277,16 +314,37 @@ export function RequestQuotePage() {
         title="Send RFQ"
         onClose={closeReview}
         actions={
-          <>
-            <a className="nv-btn" href={mailto} onClick={closeReview}>
-              Send RFQ
-            </a>
-            <button type="button" className="nv-btn nv-btn--ghost" onClick={closeReview}>
-              Request a Quote
+          status === 'sent' ? (
+            <button type="button" className="nv-btn" onClick={closeReview}>
+              Close
             </button>
-          </>
+          ) : (
+            <>
+              <button type="button" className="nv-btn" onClick={send} disabled={status === 'sending'}>
+                Send RFQ
+              </button>
+              <button type="button" className="nv-btn nv-btn--ghost" onClick={closeReview}>
+                Request a Quote
+              </button>
+            </>
+          )
         }
       >
+        {status === 'sent' && (
+          <p className="nv-modal-status" role="status">
+            Your RFQ has been sent.
+          </p>
+        )}
+        {status === 'sent' && files.length > 0 && (
+          <p>
+            Files are not included. Please send them to <a href={mailto}>{RFQ_MAILBOX}</a>
+          </p>
+        )}
+        {status === 'error' && (
+          <p className="nv-modal-status is-error" role="alert">
+            Your RFQ has not been sent. Please email <a href={mailto}>{RFQ_MAILBOX}</a>
+          </p>
+        )}
         <dl className="nv-modal-summary">
           <dt>Procurement enquiries</dt>
           <dd>{RFQ_MAILBOX}</dd>
