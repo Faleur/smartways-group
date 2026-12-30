@@ -1,5 +1,6 @@
-# OVH (Apache): HTTPS, one address, and React routes served by index.html
+# OVH (Apache): HTTPS, one address, one HTML file per page
 Options -Indexes
+DirectorySlash Off
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.smartwayscongo\.com$ [NC]
 RewriteRule ^ https://smartwayscongo.com%{REQUEST_URI} [R=301,L]
@@ -9,12 +10,33 @@ RewriteCond %{HTTP_HOST} ^smartwayscongo\.com$ [NC]
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://smartwayscongo.com%{REQUEST_URI} [R=301,L]
 RewriteRule ^\.git(/|$) - [F,L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+
+# Addresses of the former WordPress site, still known to Google
+RewriteRule ^about-us/?$ https://smartwayscongo.com/about [R=301,L]
+RewriteRule ^nos-branches/?$ https://smartwayscongo.com/capabilities [R=301,L]
+RewriteRule ^voir-plus/smartways-group- https://smartwayscongo.com/about [R=301,L]
+RewriteRule ^voir-plus(/|$) https://smartwayscongo.com/capabilities [R=301,L]
+RewriteRule ^catalogue-epi/?$ https://smartwayscongo.com/products-supply [R=301,L]
+RewriteRule ^actualites/?$ https://smartwayscongo.com/insights [R=301,L]
+RewriteRule ^job-openings/?$ https://smartwayscongo.com/contact [R=301,L]
+
+# One address per page: no trailing slash, no index.html
+RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[?\s]
+RewriteRule ^(.*?)/?index\.html$ https://smartwayscongo.com/$1 [R=301,L]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.+?)/+$ https://smartwayscongo.com/$1 [R=301,L]
+
+# Each page is a folder with its own index.html; anything else is a real 404
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)$ $1/index.html [L]
+ErrorDocument 404 /404.html
+
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpe?g|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"

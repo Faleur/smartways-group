@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://smartwayscongo.com/</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/products-supply</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/mining-solutions</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/industries</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/capabilities</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/projects-references</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/about</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/contact</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/request-a-quote</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/insights</loc>
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/insights/local-content-drc</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartwayscongo.com/insights/local-content-drc" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://smartwayscongo.com/insights/contenu-local-rdc" />
+  </url>
+  <url>
+    <loc>https://smartwayscongo.com/insights/contenu-local-rdc</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://smartwayscongo.com/insights/contenu-local-rdc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartwayscongo.com/insights/local-content-drc" />
+  </url>
+</urlset>
