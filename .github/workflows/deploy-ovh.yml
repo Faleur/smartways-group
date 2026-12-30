@@ -1,0 +1,53 @@
+# Every push to main: build the site and publish the result on the "ovh" branch.
+# OVH is notified of the push to "ovh" by a GitHub webhook and updates https://smartwayscongo.com.
+name: Publish to OVH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-ovh
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          VITE_SITE_URL: https://smartwayscongo.com
+      - name: Check the build
+        run: |
+          test -s dist/index.html
+          test -s dist/.htaccess
+          test -s dist/insights/index.html
+      - name: Publish to the ovh branch
+        run: |
+          rm -f dist/_redirects
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add -B ovh ../ovh origin/ovh
+          rsync -a --delete --exclude=.git dist/ ../ovh/
+          cd ../ovh
+          git add -A -f
+          if git diff --cached --quiet; then
+            echo "No change to publish"
+          else
+            git commit -m "Built site from ${GITHUB_SHA::7} for OVH"
+            git push origin ovh
+          fi
