@@ -39,6 +39,7 @@ jobs:
       - name: Publish to the ovh branch
         run: |
           rm -f dist/_redirects
+          echo "${GITHUB_SHA::7}" > dist/version.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git worktree add -B ovh ../ovh origin/ovh
