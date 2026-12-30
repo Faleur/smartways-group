@@ -4,12 +4,12 @@ LinkedIn ne permet de créer une newsletter que depuis un compte administrateur 
 
 ## Articles publiés sur le site
 
-- Page Insights : https://smartways-group-test.netlify.app/insights
-- Article en anglais : https://smartways-group-test.netlify.app/insights/local-content-drc
-- Article en français : https://smartways-group-test.netlify.app/insights/contenu-local-rdc
-- Image de couverture LinkedIn (1200 × 627) : https://smartways-group-test.netlify.app/images/insights/local-content-drc-og.jpg
+- Page Insights : https://smartwayscongo.com/insights
+- Article en anglais : https://smartwayscongo.com/insights/local-content-drc
+- Article en français : https://smartwayscongo.com/insights/contenu-local-rdc
+- Image de couverture LinkedIn (1200 × 627) : https://smartwayscongo.com/images/insights/local-content-drc-og.jpg
 
-Quand le site passera sur smartwayscongo.com (OVH), remplacez le début des liens par `https://smartwayscongo.com`. Pour cela, compilez avec `VITE_SITE_URL=https://smartwayscongo.com npm run build`.
+Le site est en ligne sur smartwayscongo.com (OVH). Compilez avec `VITE_SITE_URL=https://smartwayscongo.com npm run build` pour que les liens de partage soient corrects.
 
 ## 1. Créer la newsletter
 
@@ -29,12 +29,12 @@ Il faut être administrateur de la page SmartWays Group.
 ## 2. Publier le premier numéro (version française)
 
 - **Image de couverture** : `local-content-drc-og.jpg`, au lien ci-dessus.
-- **Titre** : `Contenu local en RDC — Au-delà des quotas, construire des capacités industrielles`
-- **Corps** : copiez le texte depuis https://smartways-group-test.netlify.app/insights/contenu-local-rdc, ou depuis le fichier Word de Glody Bisongo.
+- **Titre** : `Contenu local en RDC : Au-delà des quotas, construire des capacités industrielles`
+- **Corps** : copiez le texte depuis https://smartwayscongo.com/insights/contenu-local-rdc, ou depuis le fichier Word de Glody Bisongo.
   - Gardez les intertitres en « Titre ».
   - Mettez la phrase « La préférence nationale attirera l'attention. La fiabilité fera la différence. » en citation.
 - **Fin de l'article** :
-  > Retrouvez cet article en français et en anglais sur notre site : https://smartways-group-test.netlify.app/insights/contenu-local-rdc
+  > Retrouvez cet article en français et en anglais sur notre site : https://smartwayscongo.com/insights/contenu-local-rdc
 - **Texte d'accompagnement du post**, à saisir au moment de « Publier » :
 
 > 📰 Premier numéro de SmartWays Insights, notre newsletter sur les enjeux industriels et les perspectives de développement en RDC.
@@ -57,7 +57,7 @@ LinkedIn permet une seule langue par article. Deux options :
 >
 > The law can help a Congolese company win its first industrial contract. What will make the customer come back for a second one? Glody Bisongo, Managing Director of SmartWays Group, on local content in the DRC and the partnerships it calls for.
 >
-> 👉 https://smartways-group-test.netlify.app/insights/local-content-drc
+> 👉 https://smartwayscongo.com/insights/local-content-drc
 >
 > #DRC #LocalContent #Mining #Industry #SupplyChain
 

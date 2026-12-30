@@ -384,7 +384,7 @@ h1, h2, h3, h4 { font-family: var(--nv-font); letter-spacing: 0; line-height: 1.
 .btn-sm { height: 34px; padding: 0 10px; font-size: 14px; }
 
 /* Eyebrow / kicker */
-.eyebrow { font: 700 15px/18.75px var(--nv-font); letter-spacing: 0; text-transform: none; color: var(--nv-ink) !important; margin-bottom: 8px; gap: 0; }
+.eyebrow { font: 700 15px/18.75px var(--nv-font); letter-spacing: 0; text-transform: none; color: var(--nv-ink) !important; margin-bottom: 8px; gap: 0.28em; }
 .eyebrow::before { display: none; }
 .section-dark .eyebrow, .dark-card .eyebrow { color: #fff !important; }
 .tag-pill { font: 700 14px/16px var(--nv-font); letter-spacing: 0; text-transform: none; padding: 0; border: 0; background: none; color: #222; }

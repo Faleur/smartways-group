@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const SITE_URL = (process.env.VITE_SITE_URL || 'https://smartways-group-test.netlify.app').replace(/\/+$/, '');
-const src = readFileSync('src/data/insights.ts', 'utf8');
+const src = readFileSync('src/data/insights.ts', 'utf8').replace(/\r\n/g, '\n');
 const json = src.split('export const ARTICLES: Article[] = ')[1].split(';\n\nexport const')[0];
 const articles = JSON.parse(json);
 const shell = readFileSync('dist/index.html', 'utf8');
