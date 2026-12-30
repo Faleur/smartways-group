@@ -37,7 +37,7 @@ export const ARTICLES: Article[] = [
     "excerpt": "The law can help a Congolese company win its first industrial contract. What will make the customer come back for a second one?",
     "date": "2026-12-30",
     "image": "/images/insights/local-content-drc.webp",
-    "ogImage": "/images/insights/local-content-drc-og.jpg",
+    "ogImage": "/images/insights/local-content-drc-author-og.jpg",
     "imageAlt": "Two SmartWays technicians in hard hats reviewing data on a laptop in an industrial plant",
     "lead": "The law can help a Congolese company win its first industrial contract. What will make the customer come back for a second one? That’s the question I had in mind as I read the new local content law.",
     "blocks": [
@@ -196,7 +196,7 @@ export const ARTICLES: Article[] = [
     "excerpt": "La loi peut ouvrir à une entreprise congolaise les portes d’un premier marché industriel. Qu’est-ce qui conduira le client à lui confier le deuxième ?",
     "date": "2026-12-30",
     "image": "/images/insights/local-content-drc.webp",
-    "ogImage": "/images/insights/local-content-drc-og.jpg",
+    "ogImage": "/images/insights/contenu-local-rdc-author-og.jpg",
     "imageAlt": "Deux techniciens SmartWays en casque consultant des données sur un ordinateur portable dans une usine",
     "lead": "La loi peut ouvrir à une entreprise congolaise les portes d’un premier marché industriel. Qu’est-ce qui conduira le client à lui confier le deuxième ? C’est la question que je me pose en lisant la nouvelle loi sur le contenu local.",
     "blocks": [
