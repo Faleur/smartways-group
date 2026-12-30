@@ -172,6 +172,7 @@ export function SpotlightHero() {
               alt={i === index ? altOf(s.images[0]) : ''}
               className={i === index ? 'is-active' : ''}
               loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : 'low'}
             />
           ))}
         </div>

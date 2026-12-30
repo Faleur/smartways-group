@@ -23,6 +23,7 @@ declare global {
 }
 
 const readLang = () => {
+  if (typeof document === 'undefined') return 'en'; // static build
   const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([^;]+)/);
   return m ? decodeURIComponent(m[1]) : 'en';
 };

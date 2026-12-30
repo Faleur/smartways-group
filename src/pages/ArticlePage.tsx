@@ -1,8 +1,7 @@
-import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Languages, Linkedin } from 'lucide-react';
 import { findArticle, formatDate } from '../data/insights';
-import { LINKEDIN_NEWSLETTER_URL, SITE_URL, setPageMeta } from '../lib/seo';
+import { LINKEDIN_NEWSLETTER_URL, SITE_URL } from '../lib/seo';
 
 /* One article of SmartWays Insights. The French version is marked translate="no" so the site's
    Google Translate switcher never machine-translates the author's own French text. */
@@ -10,16 +9,6 @@ export function ArticlePage() {
   const { slug } = useParams();
   const article = findArticle(slug);
   const other = article ? findArticle(article.translation) : undefined;
-
-  useEffect(() => {
-    if (!article) return;
-    return setPageMeta({
-      title: `${article.title} | SmartWays Group`,
-      description: article.excerpt,
-      path: `/insights/${article.slug}`,
-      image: article.ogImage,
-    });
-  }, [article]);
 
   if (!article) return <Navigate to="/insights" replace />;
 

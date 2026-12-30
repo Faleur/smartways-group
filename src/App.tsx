@@ -11,11 +11,14 @@ import { ContactPage } from './pages/ContactPage';
 import { RequestQuotePage } from './pages/RequestQuotePage';
 import { InsightsPage } from './pages/InsightsPage';
 import { ArticlePage } from './pages/ArticlePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { PageHead } from './lib/seo';
 
-export function App() {
+export function AppContent() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
+      <PageHead />
       <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         <Header />
         <main style={{ flex: 1 }}>
@@ -31,11 +34,19 @@ export function App() {
             <Route path="/request-a-quote" element={<RequestQuotePage />} />
             <Route path="/insights" element={<InsightsPage />} />
             <Route path="/insights/:slug" element={<ArticlePage />} />
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <Footer />
       </div>
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

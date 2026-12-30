@@ -1,21 +1,10 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ARTICLES, articlesIn } from '../data/insights';
 import { InsightCard } from '../components/InsightCard';
-import { LINKEDIN_NEWSLETTER_URL, setPageMeta } from '../lib/seo';
+import { LINKEDIN_NEWSLETTER_URL } from '../lib/seo';
 
 /* SmartWays Insights: our reflections on industrial challenges and development prospects in the DRC. */
 export function InsightsPage() {
-  useEffect(
-    () =>
-      setPageMeta({
-        title: 'Insights | SmartWays Group',
-        description:
-          'SmartWays Insights: reflections on industrial challenges and development prospects in the Democratic Republic of Congo, in English and French.',
-        path: '/insights',
-      }),
-    []
-  );
   const featured = articlesIn('en');
 
   return (
