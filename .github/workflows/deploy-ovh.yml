@@ -43,7 +43,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git worktree add -B ovh ../ovh origin/ovh
-          rsync -a --delete --exclude=.git dist/ ../ovh/
+          rsync -a --checksum --delete --exclude=.git dist/ ../ovh/
+          diff -r --exclude=.git dist ../ovh
           cd ../ovh
           git add -A -f
           if git diff --cached --quiet; then
