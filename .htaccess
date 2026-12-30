@@ -23,12 +23,15 @@ RewriteRule ^job-openings/?$ https://smartwayscongo.com/contact [R=301,L]
 # One address per page: no trailing slash, no index.html
 RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[?\s]
 RewriteRule ^(.*?)/?index\.html$ https://smartwayscongo.com/$1 [R=301,L]
+# (/insights/ is served as is: browsers may remember an earlier permanent redirect from /insights to /insights/,
+#  so sending it back would loop. The canonical tag gives search engines the single address.)
+RewriteCond %{REQUEST_URI} !^/insights/
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^(.+?)/+$ https://smartwayscongo.com/$1 [R=301,L]
 
 # Each page is a folder with its own index.html; anything else is a real 404
 RewriteCond %{REQUEST_FILENAME}/index.html -f
-RewriteRule ^(.+)$ $1/index.html [L]
+RewriteRule ^(.+?)/*$ $1/index.html [L]
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
