@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom';
 import { Clock } from 'lucide-react';
 import { type Article, findArticle, formatDate } from '../data/insights';
 
-/* Featured article: image on one side, title, excerpt, byline and a link to each language version. */
+/* Featured article: portrait of the author on one side, title, excerpt, byline and a link to each language version. */
 export function InsightCard({ article, headingLevel = 'h3' }: { article: Article; headingLevel?: 'h2' | 'h3' }) {
   const other = findArticle(article.translation);
   const Heading = headingLevel;
   return (
     <article className="sw-insight-card">
       <Link to={`/insights/${article.slug}`} className="sw-insight-media" tabIndex={-1} aria-hidden="true">
-        <img src={article.image} alt="" loading="lazy" />
+        <img src={article.authorImage} alt="" loading="lazy" />
       </Link>
       <div className="sw-insight-body">
         <p className="sw-insight-kicker" lang={article.lang}>

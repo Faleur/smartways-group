@@ -1086,7 +1086,7 @@ img, video, svg { max-width: 100%; }
 .sw-insight-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: #fff; border-radius: 6px; overflow: hidden;
   box-shadow: 0 1px 6px rgba(0,0,0,.16); border-top: 4px solid var(--sw-red); font-family: var(--nv-font); }
 .sw-insight-media { display: block; min-height: 340px; background: #eee; overflow: hidden; }
-.sw-insight-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.sw-insight-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform .4s; }
 .sw-insight-card:hover .sw-insight-media img { transform: scale(1.03); }
 .sw-insight-body { padding: 40px 44px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 .sw-insight-kicker { font: 700 13px/16px var(--nv-font); letter-spacing: .06em; text-transform: uppercase; color: var(--sw-red); margin: 0; }
@@ -1114,8 +1114,8 @@ img, video, svg { max-width: 100%; }
 .sw-article-lang { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 0 18px; min-height: 40px; border: 2px solid var(--sw-red);
   border-radius: 999px; color: var(--sw-red); font: 700 14px/20px var(--nv-font); text-decoration: none; transition: background .15s, color .15s; }
 .sw-article-lang:hover { background: var(--sw-red); color: #fff; }
-.sw-article-figure { max-width: 1040px; margin: 40px auto 0; padding: 0 24px; }
-.sw-article-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; }
+.sw-article-figure { max-width: 760px; margin: 40px auto 0; padding: 0 24px; }
+.sw-article-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border-radius: 6px; display: block; }
 .sw-article-body { max-width: 760px; margin: 0 auto; padding: 40px 24px 20px; }
 .sw-article-body p { font-size: 19px; line-height: 33px; margin: 0 0 22px; text-align: justify; text-justify: inter-word; hyphens: manual; }
 .sw-article-body .sw-article-lead { font-size: 22px; line-height: 36px; font-weight: 700; color: #000; border-left: 4px solid var(--sw-red); padding-left: 20px; margin-bottom: 32px; }

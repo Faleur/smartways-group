@@ -12,6 +12,7 @@ export type Article = {
   kicker: string;
   author: string;
   role: string;
+  authorImage: string; // square portrait, shown on the article card and at the top of the article
   date: string; // ISO date of publication
   readMinutes: number;
   image: string;
@@ -31,6 +32,7 @@ export const ARTICLES: Article[] = [
     "kicker": "Industrial partnerships in the DRC",
     "author": "Glody Bisongo",
     "role": "Managing Director, SmartWays Group",
+    "authorImage": "/images/insights/glody-bisongo.webp",
     "readMinutes": 7,
     "excerpt": "The law can help a Congolese company win its first industrial contract. What will make the customer come back for a second one?",
     "date": "2026-12-30",
@@ -189,6 +191,7 @@ export const ARTICLES: Article[] = [
     "kicker": "Industrie et partenariats en RDC",
     "author": "Glody Bisongo",
     "role": "Directeur général, SmartWays Group",
+    "authorImage": "/images/insights/glody-bisongo.webp",
     "readMinutes": 7,
     "excerpt": "La loi peut ouvrir à une entreprise congolaise les portes d’un premier marché industriel. Qu’est-ce qui conduira le client à lui confier le deuxième ?",
     "date": "2026-12-30",

@@ -67,7 +67,7 @@ export function ArticlePage() {
       </header>
 
       <figure className="sw-article-figure">
-        <img src={article.image} alt={article.imageAlt} />
+        <img src={article.authorImage} alt={`${article.author}, ${article.role}`} width={800} height={800} />
       </figure>
 
       <div className="sw-article-body">
