@@ -1117,15 +1117,15 @@ img, video, svg { max-width: 100%; }
 .sw-article-figure { max-width: 1040px; margin: 40px auto 0; padding: 0 24px; }
 .sw-article-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; }
 .sw-article-body { max-width: 760px; margin: 0 auto; padding: 40px 24px 20px; }
-.sw-article-body p { font-size: 19px; line-height: 33px; margin: 0 0 22px; text-align: left; hyphens: manual; }
+.sw-article-body p { font-size: 19px; line-height: 33px; margin: 0 0 22px; text-align: justify; text-justify: inter-word; hyphens: manual; }
 .sw-article-body .sw-article-lead { font-size: 22px; line-height: 36px; font-weight: 700; color: #000; border-left: 4px solid var(--sw-red); padding-left: 20px; margin-bottom: 32px; }
 .sw-article-body h2 { font: 700 28px/36px var(--nv-font); color: #000; margin: 44px 0 18px; }
 .sw-article-body strong { color: #000; }
 .sw-article-body a { color: var(--sw-red); }
 .sw-article-quote { margin: 8px 0 30px; padding: 26px 30px; background: var(--sw-red); border-radius: 6px; }
-.sw-article-body .sw-article-quote p { color: #fff; font-size: 24px; line-height: 34px; font-weight: 700; margin: 0; }
+.sw-article-body .sw-article-quote p { color: #fff; font-size: 24px; line-height: 34px; font-weight: 700; margin: 0; text-align: left; }
 .sw-article-body .sw-article-note { font-size: 16px; line-height: 26px; color: #555; font-style: italic; margin-top: 36px; padding-top: 22px; border-top: 1px solid #e5e5e5; }
-.sw-article-body .sw-article-sources { font-size: 15px; line-height: 26px; color: #444; }
+.sw-article-body .sw-article-sources { font-size: 15px; line-height: 26px; color: #444; text-align: left; }
 .sw-article-sources strong { display: block; margin-bottom: 4px; }
 .sw-article-share { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .sw-article-share .nv-btn svg { margin-right: 6px; }
@@ -1150,7 +1150,7 @@ img, video, svg { max-width: 100%; }
   .sw-article-title { font-size: 28px; line-height: 36px; }
   .sw-article-figure { margin-top: 24px; padding: 0 16px; }
   .sw-article-body { padding: 28px 20px 10px; }
-  .sw-article-body p { font-size: 17px; line-height: 29px; }
+  .sw-article-body p { font-size: 17px; line-height: 29px; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 9 4 4; }
   .sw-article-body .sw-article-lead { font-size: 19px; line-height: 31px; padding-left: 16px; }
   .sw-article-body h2 { font-size: 23px; line-height: 30px; margin-top: 36px; }
   .sw-article-quote { padding: 20px 22px; }
