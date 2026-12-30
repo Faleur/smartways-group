@@ -9,6 +9,8 @@ import { ProjectsReferencesPage } from './pages/ProjectsReferencesPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { RequestQuotePage } from './pages/RequestQuotePage';
+import { InsightsPage } from './pages/InsightsPage';
+import { ArticlePage } from './pages/ArticlePage';
 
 export function App() {
   return (
@@ -27,6 +29,8 @@ export function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/request-a-quote" element={<RequestQuotePage />} />
+            <Route path="/insights" element={<InsightsPage />} />
+            <Route path="/insights/:slug" element={<ArticlePage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>

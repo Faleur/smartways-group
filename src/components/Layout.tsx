@@ -122,6 +122,9 @@ export function Footer() {
             We source, supply, deliver and support the equipment, materials and operational solutions that keep
             industrial activities moving across the Democratic Republic of Congo.
           </p>
+          <Link to="/insights" className="sw-footer-insights">
+            <span className="notranslate" translate="no">SmartWays</span> Insights: our reflections on industry in the DRC
+          </Link>
         </div>
 
         <div className="sw-footer-col">

@@ -85,6 +85,19 @@ const SLIDES: Slide[] = [
     layout: 'split',
     images: [IMG.A06.src],
   },
+  {
+    tab: 'Insights',
+    tabTitle: 'Local Content in the DRC: Beyond Quotas',
+    eyebrow: 'SmartWays Insights · New article',
+    title: 'Local Content in the DRC: Building Industrial Capacity Beyond Quotas',
+    tagline: 'By Glody Bisongo, Managing Director of SmartWays Group',
+    text:
+      'The law can help a Congolese company win its first industrial contract. What will make the customer come back for a second one? Read our first issue, in English and French.',
+    cta: { label: 'Read the Article', to: '/insights/local-content-drc' },
+    cta2: { label: 'Lire en français', to: '/insights/contenu-local-rdc' },
+    layout: 'split',
+    images: ['/images/insights/local-content-drc.webp'],
+  },
 ];
 
 const DURATION = 7000;

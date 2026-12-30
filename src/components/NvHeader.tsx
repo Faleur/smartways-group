@@ -61,6 +61,7 @@ const DIRECT_LINKS: NavLink[] = [
   { label: 'Mining Solutions', to: '/mining-solutions' },
   { label: 'Projects & References', to: '/projects-references' },
   { label: 'About', to: '/about' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Contact', to: '/contact' },
 ];
 

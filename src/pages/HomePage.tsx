@@ -11,6 +11,7 @@ import { IMG } from '../data/images';
 import { SpotlightHero } from '../components/SpotlightHero';
 import { NvTopic, type TopicCard } from '../components/NvTopic';
 import { WhySmartWays } from '../components/WhySmartWays';
+import { InsightsBand } from '../components/InsightsBand';
 
 /* Every visible string on this page comes from
    "SmartWays Group, Website Positioning & Content Pack" (docx). */
@@ -234,6 +235,8 @@ export function HomePage() {
           ]}
           cards={SOURCING_CARDS}
         />
+
+        <InsightsBand />
 
         <section className="nv-closing" aria-labelledby="closing-title">
           <div className="nv-closing-col">
